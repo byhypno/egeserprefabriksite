@@ -13,6 +13,12 @@ if (!defined('DIR_APPLICATION')) {
 	exit;
 }
 
+// EGESER - Cloudflare arkasinda gercek ziyaretci IP'si (Cloudflare yokken etkisiz)
+if (is_file(DIR_SYSTEM . 'library/egeser_real_ip.php')) {
+	require_once(DIR_SYSTEM . 'library/egeser_real_ip.php');
+	EgeserRealIp::apply();
+}
+
 // Startup
 require_once(DIR_SYSTEM . 'startup.php');
 
