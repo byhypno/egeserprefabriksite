@@ -45,7 +45,8 @@ class ModelToolImage extends Model {
 		}
 		
 		// EGESER - WebP kopyasi: .htaccess, WebP destekleyen tarayicilara ayni adresle bu kopyayi verir.
-		$this->egeserWebp(DIR_IMAGE . $image_new);
+		require_once(DIR_SYSTEM . 'library/egeser_webp.php');
+		EgeserWebp::make(DIR_IMAGE . $image_new);
 
 		$image_new = str_replace(' ', '%20', $image_new);  // fix bug when attach image on email (gmail.com). it is automatic changing space " " to +
 		
@@ -53,47 +54,6 @@ class ModelToolImage extends Model {
 			return $this->config->get('config_ssl') . 'image/' . $image_new;
 		} else {
 			return $this->config->get('config_url') . 'image/' . $image_new;
-		}
-	}
-
-	// EGESER - image/cache/...jpg|png yaninda ...jpg.webp uretir. Yalnizca kaynak dosyadan kucukse
-	// tutulur; aksi halde silinir ve tarayici JPG/PNG almaya devam eder. GD'de WebP yoksa hicbir sey yapmaz.
-	private function egeserWebp($file) {
-		if (!function_exists('imagewebp') || !is_file($file)) {
-			return;
-		}
-
-		$ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-
-		if (!in_array($ext, array('jpg', 'jpeg', 'png'), true)) {
-			return;
-		}
-
-		$webp = $file . '.webp';
-
-		if (is_file($webp) && filemtime($webp) >= filemtime($file)) {
-			return;
-		}
-
-		$img = ($ext === 'png') ? @imagecreatefrompng($file) : @imagecreatefromjpeg($file);
-
-		if (!$img) {
-			return;
-		}
-
-		if ($ext === 'png') {
-			if (function_exists('imagepalettetotruecolor')) {
-				@imagepalettetotruecolor($img);
-			}
-			imagealphablending($img, false);
-			imagesavealpha($img, true);
-		}
-
-		$ok = @imagewebp($img, $webp, 82);
-		imagedestroy($img);
-
-		if (!$ok || !is_file($webp) || filesize($webp) === 0 || filesize($webp) >= filesize($file)) {
-			@unlink($webp);
 		}
 	}
 }

@@ -1768,6 +1768,11 @@ if (!function_exists('eh12_bs_resize')) {
         @copy($image_dir . $image_old, $image_dir . $image_new);
       }
     }
+    // EGESER - WebP kopyasi (.htaccess WebP destekleyen tarayicilara bunu verir).
+    if (defined('DIR_SYSTEM') && is_file(DIR_SYSTEM . 'library/egeser_webp.php')) {
+      require_once(DIR_SYSTEM . 'library/egeser_webp.php');
+      EgeserWebp::make($image_dir . $image_new);
+    }
     return str_replace(' ', '%20', $image_new);
   }
 }
