@@ -399,6 +399,10 @@ class ControllerProductCategory extends Controller {
 			$data['footer'] = $this->load->controller('common/footer');
 			$data['header'] = $this->load->controller('common/header');
 
+			// EGESER - kategori kartlarindaki "WhatsApp'tan sor" dugmesi icin (tek kaynak: egeser_contact.php)
+			require_once(DIR_SYSTEM . 'library/egeser_contact.php');
+			$data['egeser_whatsapp'] = EgeserContact::WHATSAPP;
+
 			// EGESER - "Hakkımızda" (category_id 99) uses the dedicated custom template
 			// instead of the generic category listing, matching Teknik Bilgiler / İletişim design.
 			if ((int)$category_id === 99) {

@@ -317,6 +317,10 @@ $eg_cat_css_version = is_file($eg_cat_css_path) ? filemtime($eg_cat_css_path) : 
         </div>
       </div>
 
+      <style>
+      .eg-v18-product-card .eg-card-actions .eg-card-wa{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1.5px solid #25d366;border-radius:10px;background:#fff;color:#0b7a4b;font-weight:700;text-decoration:none}
+      .eg-v18-product-card .eg-card-actions .eg-card-wa:hover,.eg-v18-product-card .eg-card-actions .eg-card-wa:focus-visible{background:#25d366;color:#fff;outline:none}
+      </style>
       <div class="eg-products eg-products--listing<?php echo (count($products) === 1) ? ' eg-products--single' : ''; ?>">
         <?php foreach ($products as $product) { ?>
         <article class="eg-product-card eg-v18-product-card">
@@ -335,6 +339,13 @@ $eg_cat_css_version = is_file($eg_cat_css_path) ? filemtime($eg_cat_css_path) : 
             <div class="eg-card-actions">
               <a class="eg-btn eg-btn--outline" href="<?php echo $product['href']; ?>">Detayları İncele</a>
               <a class="eg-btn eg-btn--primary js-eg-category-offer-link js-eg-model-offer" href="#eg-category-offer" data-product-id="<?php echo (int)$product['product_id']; ?>" data-product-name="<?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?>">Bu model için teklif al</a>
+              <?php
+              $eg_card_wa_phone = !empty($egeser_whatsapp) ? preg_replace('/\D+/', '', $egeser_whatsapp) : '';
+              if ($eg_card_wa_phone !== '') {
+                $eg_card_wa_msg = 'Merhaba, ' . trim(html_entity_decode(strip_tags($product['name']), ENT_QUOTES, 'UTF-8')) . ' modeli hakkında bilgi ve teklif almak istiyorum. Sayfa: ' . html_entity_decode($product['href'], ENT_QUOTES, 'UTF-8');
+              ?>
+              <a class="eg-btn eg-card-wa" href="https://wa.me/<?php echo $eg_card_wa_phone; ?>?text=<?php echo rawurlencode($eg_card_wa_msg); ?>" target="_blank" rel="noopener noreferrer" data-wa-phone="<?php echo $eg_card_wa_phone; ?>" data-wa-message="<?php echo htmlspecialchars($eg_card_wa_msg, ENT_QUOTES, 'UTF-8'); ?>" data-placement="category-card" data-entity-type="product" data-entity-id="<?php echo (int)$product['product_id']; ?>"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>WhatsApp'tan sor</a>
+              <?php } ?>
             </div>
           </div>
         </article>
