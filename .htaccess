@@ -66,6 +66,14 @@ Options -Indexes
  <FilesMatch "\.(css|js|jpg|jpeg|png|webp|gif|svg|ico|woff|woff2|ttf|eot)$">
   Header set Cache-Control "public, max-age=31536000, immutable"
  </FilesMatch>
+ # EGESER - ayni adres JPG ya da WebP donebildigi icin onbellekler Accept'e gore ayirsin
+ <FilesMatch "\.(jpe?g|png|webp)$">
+  Header append Vary Accept
+ </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+ AddType image/webp .webp
 </IfModule>
 
 # SEO URL Settings
@@ -83,6 +91,10 @@ RewriteRule ^(?:dil-dosyalari|turkce-icin-degistirilen|yardim_dosyalari|httpdocs
 # If your opencart installation does not run on the main web folder make sure you folder it does run in ie. / becomes /shop/
 
 RewriteBase /
+# EGESER - WebP: tarayici WebP kabul ediyorsa ve image/cache/... yaninda .webp kopyasi varsa onu ver (adres degismez).
+RewriteCond %{HTTP_ACCEPT} image/webp
+RewriteCond %{REQUEST_FILENAME}.webp -f
+RewriteRule ^image/cache/(.+)\.(jpe?g|png)$ image/cache/$1.$2.webp [T=image/webp,L]
 RewriteRule ^sitemap.xml$ index.php?route=extension/feed/egeser_sitemap [L]
 RewriteRule ^googlebase.xml$ index.php?route=extension/feed/google_base [L]
 RewriteRule ^system/download/(.*) index.php?route=error/not_found [L]
