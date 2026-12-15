@@ -16,11 +16,21 @@ class ControllerInformationEgeserCity extends Controller {
         $this->document->setDescription($city['meta_description']);
         $this->document->addLink($canonical, 'canonical');
 
-        $data['breadcrumbs'] = array(
-            array('text' => 'Ana Sayfa', 'href' => $base . '/'),
-            array('text' => 'Hizmet Bölgeleri', 'href' => $base . '/#hizmet-bolgeleri'),
-            array('text' => $city['name'] . ' Prefabrik Ev', 'href' => $canonical)
-        );
+        // EGESER - Ilce sayfalari ust sehir sayfasinin altinda konumlanir.
+        $parent = (!empty($city['parent']) && isset($cities[$city['parent']])) ? $cities[$city['parent']] : null;
+        if ($parent) {
+            $data['breadcrumbs'] = array(
+                array('text' => 'Ana Sayfa', 'href' => $base . '/'),
+                array('text' => $parent['name'] . ' Prefabrik Ev', 'href' => $base . '/' . $parent['slug']),
+                array('text' => $city['name'] . ' Prefabrik Ev', 'href' => $canonical)
+            );
+        } else {
+            $data['breadcrumbs'] = array(
+                array('text' => 'Ana Sayfa', 'href' => $base . '/'),
+                array('text' => 'Hizmet Bölgeleri', 'href' => $base . '/#hizmet-bolgeleri'),
+                array('text' => $city['name'] . ' Prefabrik Ev', 'href' => $canonical)
+            );
+        }
 
         $data['city'] = $city;
         $data['canonical'] = $canonical;
@@ -45,7 +55,15 @@ class ControllerInformationEgeserCity extends Controller {
             }
         }
 
-        $data['schema'] = $this->schema($city, $canonical, $base);
+        // Sehir sayfasindaki ilce adlari, o ilcenin sayfasi varsa linke donusur.
+        $data['district_links'] = array();
+        foreach ($cities as $other) {
+            if (!empty($other['parent'])) {
+                $data['district_links'][$other['name']] = $base . '/' . $other['slug'];
+            }
+        }
+
+        $data['schema'] = $this->schema($city, $canonical, $base, $parent);
         $data['breadcrumb_schema'] = $this->breadcrumbSchema($data['breadcrumbs']);
 
         $data['city_references_html'] = $this->cityReferencesHtml($city);
@@ -99,7 +117,9 @@ class ControllerInformationEgeserCity extends Controller {
         // EGESER - Bulunma eki ile adin uyumu (Manisa'da, Usak'ta, Izmir'de).
         $locative = array(
             'İzmir' => 'İzmir’de', 'Manisa' => 'Manisa’da', 'Aydın' => 'Aydın’da',
-            'Uşak' => 'Uşak’ta', 'Balıkesir' => 'Balıkesir’de', 'Muğla' => 'Muğla’da'
+            'Uşak' => 'Uşak’ta', 'Balıkesir' => 'Balıkesir’de', 'Muğla' => 'Muğla’da',
+            'Kemalpaşa' => 'Kemalpaşa’da', 'Salihli' => 'Salihli’de', 'Saruhanlı' => 'Saruhanlı’da',
+            'Menderes' => 'Menderes’te', 'Çiğli' => 'Çiğli’de'
         );
         $city_loc = isset($locative[$city['name']]) ? $locative[$city['name']] : $city['name'] . ' bölgesinde';
         $filtered_setting['title'] = $city_loc . ' tamamladığımız projeler.';
@@ -109,6 +129,10 @@ class ControllerInformationEgeserCity extends Controller {
     }
 
     private function getCities() {
+        return array_merge($this->getProvinceCities(), $this->getDistrictPages());
+    }
+
+    private function getProvinceCities() {
         return array(
             'izmir' => array(
                 'name' => 'İzmir',
@@ -248,7 +272,140 @@ class ControllerInformationEgeserCity extends Controller {
         );
     }
 
-    private function schema($city, $canonical, $base) {
+    // EGESER - Ilce sayfalari: yalnizca gercek proje teslim ettigimiz ilceler.
+    // Metinlerdeki proje sayilari ve olculer Projelerimiz kartlarindan alinmistir;
+    // yeni proje eklendikce metinler de guncellenmelidir.
+    private function getDistrictPages() {
+        return array(
+            'kemalpasa' => array(
+                'name' => 'Kemalpaşa', 'slug' => 'kemalpasa-prefabrik-ev', 'parent' => 'izmir', 'region' => 'İZMİR / KEMALPAŞA',
+                'meta_title' => 'Kemalpaşa Prefabrik Ev – Üretim ve Showroom | Egeser Prefabrik',
+                'h1' => 'Kemalpaşa Prefabrik Ev ve Tamamlanan Projeler',
+                'meta_description' => 'Üretim tesisimiz ve showroom’umuz Kemalpaşa Çambel’de. Armutlu, Çambel, Damlacık, Kuyucak ve Ulucak’ta teslim ettiğimiz 40–74 m² prefabrik evleri inceleyin.',
+                'headline' => 'Üretim tesisimiz Kemalpaşa’da; projenizi yerinde konuşuyoruz.',
+                'lead' => 'Egeser Prefabrik’in üretim tesisi ve showroom’u Kemalpaşa Çambel’de. İlçedeki projelerde modelleri ve malzemeleri tesiste görüp ölçüleri yüz yüze konuşabilir, arsanızı birlikte değerlendirebiliriz.',
+                'local_text' => 'Kemalpaşa’da şimdiye kadar Armutlu, Çambel, Damlacık, Kuyucak ve Ulucak’ta on prefabrik ev teslim ettik. Bu evlerin yedisi 50–64 m² aralığında. İlçede ovaya yakın düz parseller ile Nif Dağı eteklerindeki eğimli araziler bir arada olduğu için kaide ve zemin kararını her parselde ayrı veriyoruz.',
+                'factors' => array(
+                    array('title' => 'Showroom ziyareti', 'text' => 'Panel, doğrama ve iç kaplama seçeneklerini tesisimizde yerinde görebilir, kararınızı fotoğrafa bakarak değil malzemeye dokunarak verebilirsiniz.'),
+                    array('title' => 'Eğimli parsel', 'text' => 'Kemalpaşa’da 64 m²’lik bir evi platform üzerine kurduk. Eğimli ya da engebeli arsalarda platform ve kaide ihtiyacı keşifte belirlenir.'),
+                    array('title' => 'Aynı ilçede üretim', 'text' => 'Üretim ve kurulum aynı ilçede olduğu için keşif, sevkiyat günü ve montaj programı daha esnek planlanabilir.')
+                ),
+                'uses' => array('Bağ ve bahçe evi', 'Köy yerleşiminde sürekli yaşam evi', 'Platform üzerinde eğimli arazi evi', 'İşletme ofisi ve personel yapısı'),
+                'districts_title' => 'Kemalpaşa’da proje teslim ettiğimiz mahalleler',
+                'districts_text' => 'Aşağıdaki mahallelerde tamamladığımız evlerin fotoğraflarını ve ölçülerini sayfanın altındaki proje listesinde bulabilirsiniz.',
+                'districts' => array('Armutlu', 'Çambel', 'Damlacık', 'Kuyucak', 'Ulucak'),
+                'logistics' => 'Kemalpaşa içindeki projelerde yapı tesisimizden doğrudan sahaya çıkar. Yol genişliği, vinç konumu ve indirme alanı keşifte birlikte kontrol edilir.',
+                'faqs' => array(
+                    array('q' => 'Showroom’u nasıl ziyaret edebilirim?', 'a' => 'Çambel’deki tesisimize gelmeden önce telefon ya da WhatsApp üzerinden randevu almanızı öneririz; böylece sizi projenizle ilgilenecek ekip arkadaşımız karşılar.'),
+                    array('q' => 'Kemalpaşa’da en çok hangi ölçüler tercih ediliyor?', 'a' => 'İlçede teslim ettiğimiz on evin yedisi 50–64 m² aralığında. 40 m²’den 74 m²’ye kadar tüm projeleri aşağıdaki listede fotoğraflarıyla görebilirsiniz.'),
+                    array('q' => 'Eğimli bahçeye prefabrik ev kurulur mu?', 'a' => 'Kurulabilir. Eğimli arsalarda ev platform ya da yükseltilmiş kaide üzerine oturtulur; Kemalpaşa’da platformlu bir projemiz de var. Karar, zemin ve eğime bakılarak keşifte verilir.'),
+                    array('q' => 'Ruhsat ve imar durumunu kim kontrol eder?', 'a' => 'Parselinizin imar durumu ve ruhsat koşulları için Kemalpaşa Belediyesi’nden güncel bilgi alınmalı. Proje çizimine bu bilgiye göre başlarız.')
+                )
+            ),
+            'salihli' => array(
+                'name' => 'Salihli', 'slug' => 'salihli-prefabrik-ev', 'parent' => 'manisa', 'region' => 'MANİSA / SALİHLİ',
+                'meta_title' => 'Salihli Prefabrik Ev ve Ofis Projeleri | Egeser Prefabrik',
+                'h1' => 'Salihli Prefabrik Ev ve Ofis Projeleri',
+                'meta_description' => 'Salihli’de teslim ettiğimiz 64–74 m² prefabrik evler ve 52 m² prefabrik ofis. Veranda, kaide ve plan seçeneklerini gerçek projeler üzerinden inceleyin.',
+                'headline' => 'Salihli’de veranda ve kaide detayını projeye göre çözüyoruz.',
+                'lead' => 'Salihli’de dört prefabrik ev ve bir prefabrik ofis teslim ettik. Evlerin hepsi 64–74 m² aralığında; aralarındaki farkı veranda biçimi, kaide yüksekliği ve oda planı yaratıyor.',
+                'local_text' => 'Gediz Ovası’ndaki düz parsellerde evin zeminden ne kadar yükseltileceği önemli bir karar. Salihli projelerimizin birinde yüksek kaide, bir diğerinde girintili veranda uyguladık. Yazın uzun süren sıcakta veranda gölgesi ve pencerelerin yönü de plan aşamasında konuşulur.',
+                'factors' => array(
+                    array('title' => 'Kaide yüksekliği', 'text' => 'Parsel çevresinden alçaksa ya da yağmur suyu toplanıyorsa evi yükseltmek gerekir. Kaide yüksekliğini keşifte zemine bakarak belirleriz.'),
+                    array('title' => 'Veranda planı', 'text' => 'Girintili veranda evin içine doğru gölge alanı açar; önde açık veranda ise bahçeyle bağlantıyı güçlendirir. Seçim kullanım alışkanlığınıza göre yapılır.'),
+                    array('title' => 'Ev ve işyeri', 'text' => 'Salihli’de konutların yanında 52 m² bir prefabrik ofis de kurduk. İşletme yapılarında bölmeler ve ıslak hacimler kullanıcı sayısına göre planlanır.')
+                ),
+                'uses' => array('Tek katlı aile evi', 'Verandalı bağ evi', 'İşletme ve tarım ofisi', 'Personel ve sosyal alan yapısı'),
+                'districts_title' => 'Salihli projelerinde neler öne çıktı?',
+                'districts_text' => 'İlçede teslim ettiğimiz evler benzer ölçülerde olsa da her birinde parselin konumuna göre farklı bir kaide ve veranda çözümü kullandık.',
+                'districts' => array(),
+                'logistics' => 'Salihli projeleri Kemalpaşa’daki tesisimizden karayoluyla sevk edilir. Sevkiyat günü, araç girişi ve montaj alanı keşifte birlikte planlanır.',
+                'faqs' => array(
+                    array('q' => 'Salihli’de hangi ölçülerde ev yaptınız?', 'a' => '64 m², 65 m² ve iki farklı planda 74 m² olmak üzere dört ev teslim ettik. Hepsini sayfanın altındaki proje listesinde fotoğraflarıyla görebilirsiniz.'),
+                    array('q' => 'Yüksek kaide ne zaman gerekir?', 'a' => 'Parsel yoldan veya çevresinden alçaksa, yağmur suyunun eve yaklaşmaması için kaide yükseltilir. Kararı keşifte zemine bakarak veririz.'),
+                    array('q' => 'Salihli’de prefabrik ofis de yapıyor musunuz?', 'a' => 'Evet. Salihli’de 52 m² bir prefabrik ofis teslim ettik. Ofis yapılarında bölme ve ıslak hacim planı işletmenin ihtiyacına göre çizilir.'),
+                    array('q' => 'Teklif için hangi bilgiler gerekli?', 'a' => 'Yaklaşık m², oda sayısı, parselin konumu ve birkaç arsa fotoğrafı ilk teklif için yeterli olur.')
+                )
+            ),
+            'saruhanli' => array(
+                'name' => 'Saruhanlı', 'slug' => 'saruhanli-prefabrik-ev', 'parent' => 'manisa', 'region' => 'MANİSA / SARUHANLI',
+                'meta_title' => 'Saruhanlı Prefabrik Ev Projeleri | Egeser Prefabrik',
+                'h1' => 'Saruhanlı Prefabrik Ev Projeleri',
+                'meta_description' => 'Saruhanlı’da teslim ettiğimiz 40, 50 ve 74 m² prefabrik evler. Küçük bağ evinden taş kaideli aile evine kadar gerçek projeleri inceleyin, teklif alın.',
+                'headline' => 'Saruhanlı’da küçük evden aile evine dört farklı proje.',
+                'lead' => 'Saruhanlı’da 40 m²’den 74 m²’ye dört prefabrik ev kurduk. Aynı ilçede hem küçük ve pratik bir yapı hem de taş kaideli, korkuluklu verandalı aile evleri teslim ettik.',
+                'local_text' => 'Saruhanlı’nın tarım arazileri arasındaki parsellerde yol, elektrik ve su bağlantısının eve kadar nasıl ulaşacağı baştan planlanmalı. Projelerimizden birinde kaideyi taş kaplamayla bitirdik; bu küçük detay evin zemine oturuşunu ve dışarıdan görünümünü belirgin biçimde değiştiriyor.',
+                'factors' => array(
+                    array('title' => 'Doğru ölçü', 'text' => 'Saruhanlı’da 40 m²’lik bir yapı ile 74 m²’lik aile evlerini yan yana teslim ettik. Ölçüyü, evde kaç kişinin ve ne kadar süre yaşayacağına göre birlikte belirliyoruz.'),
+                    array('title' => 'Kaide kaplaması', 'text' => 'Taş kaplı kaide ya da sade sıva bitişi, bütçeyi ve görünümü birlikte etkiler. Seçenekleri tamamlanmış projeler üzerinden karşılaştırabilirsiniz.'),
+                    array('title' => 'Altyapı bağlantıları', 'text' => 'Tarla ya da bağ içindeki parsellerde enerji ve su hattının eve ulaşması kurulumdan önce netleşmeli; bu, takvimi doğrudan etkiler.')
+                ),
+                'uses' => array('Küçük bağ evi', 'Tek katlı aile evi', 'Verandalı yazlık kullanım', 'Tarım işletmesi ofisi'),
+                'districts_title' => 'Saruhanlı projelerinden notlar',
+                'districts_text' => 'Dört projenin ikisi 74 m²; biri korkuluklu verandalı, diğeri taş kaideli. Aynı ölçüde iki ev, detay seçimleriyle bambaşka görünebiliyor.',
+                'districts' => array(),
+                'logistics' => 'Saruhanlı’ya sevkiyat Kemalpaşa’dan yapılır. Arsaya giden yolun durumu ve aracın yaklaşabileceği nokta keşifte kontrol edilir.',
+                'faqs' => array(
+                    array('q' => 'Saruhanlı’da hangi ölçülerde ev yaptınız?', 'a' => '40 m², 50 m² ve 74 m² ölçülerinde toplam dört ev teslim ettik. 74 m²’lik iki ev farklı veranda ve kaide detaylarıyla kuruldu.'),
+                    array('q' => 'Küçük bir prefabrik ev için de teklif veriyor musunuz?', 'a' => 'Evet. Saruhanlı’da 40 m²’lik bir ev de teslim ettik. Küçük yapılarda da plan, yalıtım ve kurulum kapsamı aynı özenle hazırlanır.'),
+                    array('q' => 'Taş kaide fiyatı etkiler mi?', 'a' => 'Kaide kaplaması işçilik ve malzeme kalemi olarak teklife eklenir. Sade bitişle karşılaştırmalı fiyatı teklif aşamasında görebilirsiniz.'),
+                    array('q' => 'Ruhsat durumunu nereden öğrenirim?', 'a' => 'Parselinizin imar durumu ve yapı koşulları için Saruhanlı Belediyesi’nden güncel bilgi almanız gerekir.')
+                )
+            ),
+            'menderes' => array(
+                'name' => 'Menderes', 'slug' => 'menderes-prefabrik-ev', 'parent' => 'izmir', 'region' => 'İZMİR / MENDERES',
+                'meta_title' => 'Menderes Prefabrik Ev ve Dubleks Projeler | Egeser Prefabrik',
+                'h1' => 'Menderes Prefabrik Ev Projeleri',
+                'meta_description' => 'Menderes ve Gümüldür’de teslim ettiğimiz 64, 74 ve 115 m² prefabrik evler ile 180 m² dubleks proje. Gerçek projeleri inceleyin, teklif alın.',
+                'headline' => 'Menderes’te tek katlıdan dubleks eve geniş bir yelpaze.',
+                'lead' => 'Menderes’te 64 ve 74 m² tek katlı evler, aynı projede iki adet 115 m² ev ve Gümüldür’de 180 m² dubleks bir prefabrik ev teslim ettik.',
+                'local_text' => 'Gümüldür gibi kıyı mahallelerinde nem ve rüzgâr, dış cephe ve doğrama seçiminde dikkate alınır. Aynı parsele birden fazla ev kurulan projelerde ise evlerin yerleşimi, giriş yönleri ve montaj sırası en baştan planlanır.',
+                'factors' => array(
+                    array('title' => 'Kıyı koşulları', 'text' => 'Denize yakın parsellerde dış kabuk, doğrama ve bakım beklentisi nem ve rüzgâra göre değerlendirilir.'),
+                    array('title' => 'Birden fazla ev', 'text' => 'Menderes’te aynı projede iki adet 115 m² ev kurduk. Birden fazla yapının kurulduğu sahalarda vinç konumu ve kurulum sırası en baştan planlanır.'),
+                    array('title' => 'Dubleks plan', 'text' => 'Gümüldür’de 180 m² dubleks bir ev teslim ettik. Dubleks projelerde merdiven yeri ve kat planı, yaşam alanını bölmeyecek şekilde birlikte çizilir.')
+                ),
+                'uses' => array('Yazlık prefabrik ev', 'Dubleks aile evi', 'Aynı parselde birden fazla ev', 'Sürekli yaşam için tek katlı ev'),
+                'districts_title' => 'Menderes’te proje teslim ettiğimiz yerler',
+                'districts_text' => 'İlçe merkezine yakın parsellerin yanında kıyıdaki Gümüldür’de de dubleks bir proje tamamladık.',
+                'districts' => array('Gümüldür'),
+                'logistics' => 'Menderes projelerinde kıyı mahallelerine giden yollar, yaz sezonundaki yoğunluk da düşünülerek sevkiyat takvimine alınır.',
+                'faqs' => array(
+                    array('q' => 'Aynı arsaya iki prefabrik ev kurulabilir mi?', 'a' => 'Menderes’te aynı projede iki adet 115 m² ev teslim ettik. Bir parsele kaç yapı kurulabileceği parselin imar durumuna bağlıdır; bunu belediyeden doğrulamak gerekir.'),
+                    array('q' => 'Dubleks prefabrik ev yapıyor musunuz?', 'a' => 'Evet. Gümüldür’de 180 m² dubleks bir prefabrik ev teslim ettik. Dubleks modellerimizi Çift Katlı Prefabrik Evler sayfasında inceleyebilirsiniz.'),
+                    array('q' => 'Kıyıya yakın arsada farklı malzeme gerekir mi?', 'a' => 'Nem ve rüzgâr dış cephe ve doğrama tercihlerini etkileyebilir. Kesin seçim parselin konumu ve kullanım süresiyle birlikte yapılır.'),
+                    array('q' => 'Yazlık olarak kullanacağım ev için yalıtım şart mı?', 'a' => 'Yazın serin, kışın kapalı kalacak bir ev için de yalıtım konforu ve nem kontrolünü etkiler. Kullanım takviminize göre kapsamı birlikte belirleriz.')
+                )
+            ),
+            'cigli' => array(
+                'name' => 'Çiğli', 'slug' => 'cigli-prefabrik-ev', 'parent' => 'izmir', 'region' => 'İZMİR / ÇİĞLİ',
+                'meta_title' => 'Çiğli Prefabrik Ev ve Ofis Projeleri | Egeser Prefabrik',
+                'h1' => 'Çiğli Prefabrik Ev ve Ofis Projeleri',
+                'meta_description' => 'Çiğli’de teslim ettiğimiz 125 m² prefabrik ofis, 74 m² prefabrik ev ve Kaklıç’taki 35 m² küçük ev. Kurumsal ve bireysel projeleri inceleyin.',
+                'headline' => 'Çiğli’de kurumsal ve bireysel projeleri birlikte yürütüyoruz.',
+                'lead' => 'Çiğli’de 125 m² bir prefabrik ofis, 74 m² bir prefabrik ev ve Kaklıç’ta 35 m² küçük bir ev teslim ettik.',
+                'local_text' => 'Çiğli’de sanayi bölgesi ile kırsal mahalleler bir arada. İşletmeler için kurulan ofislerde oda bölmeleri, ıslak hacimler ve kullanıcı sayısı belirleyici olurken; Kaklıç gibi mahallelerde küçük ve pratik yaşam alanları öne çıkıyor.',
+                'factors' => array(
+                    array('title' => 'Ofis planı', 'text' => 'Çiğli’de 125 m² bir prefabrik ofis teslim ettik. Ofis projelerinde çalışma odaları ve ıslak hacimler kullanıcı sayısına göre planlanır.'),
+                    array('title' => 'Küçük yaşam alanı', 'text' => 'Kaklıç’ta 35 m² küçük bir ev kurduk. Küçük evlerde mutfak, banyo ve yatak alanının yerleşimi her metrekareyi kullanacak şekilde planlanır.'),
+                    array('title' => 'Saha erişimi', 'text' => 'Sanayi ve yerleşim alanlarında araç girişi, çalışma saatleri ve indirme alanı kurulum gününden önce netleştirilir.')
+                ),
+                'uses' => array('Prefabrik ofis ve yönetim binası', 'Küçük prefabrik ev', 'Tek katlı aile evi', 'Yemekhane ve personel alanı'),
+                'districts_title' => 'Çiğli’de proje teslim ettiğimiz yerler',
+                'districts_text' => 'İlçe genelindeki ofis ve konut projelerimizin yanı sıra Kaklıç’ta da küçük bir ev tamamladık.',
+                'districts' => array('Kaklıç'),
+                'logistics' => 'Çiğli projeleri Kemalpaşa’dan sevk edilir. İşletme sahalarında kurulum, işin akışını en az etkileyecek saatlere göre planlanır.',
+                'faqs' => array(
+                    array('q' => 'Çiğli’de prefabrik ofis yaptınız mı?', 'a' => 'Evet, Çiğli’de 125 m² bir prefabrik ofis teslim ettik. Diğer ofis modellerimizi Prefabrik Ofis ve Yönetim Binaları sayfasında inceleyebilirsiniz.'),
+                    array('q' => '35 m² prefabrik ev yaşamak için yeterli mi?', 'a' => 'Tek kişi veya çift için iyi planlanmış 35 m² yeterli olabilir. Kaklıç’ta bu ölçüde bir ev teslim ettik; planı kullanım alışkanlığınıza göre birlikte çizeriz.'),
+                    array('q' => 'İşletmemizin çalışmasını durdurmadan kurulum yapılabilir mi?', 'a' => 'Kurulum günü ve saatleri, sahadaki iş akışı dikkate alınarak birlikte belirlenir. Erişim ve indirme alanı önceden netleştirilir.'),
+                    array('q' => 'Ruhsat gerekiyor mu?', 'a' => 'Yapının kullanım amacı ve parselin imar durumuna göre değişir. Çiğli Belediyesi’nden güncel bilgi alınmalıdır.')
+                )
+            )
+        );
+    }
+
+    private function schema($city, $canonical, $base, $parent = null) {
         $faq = array();
         foreach ($city['faqs'] as $item) {
             $faq[] = array(
@@ -269,7 +426,9 @@ class ControllerInformationEgeserCity extends Controller {
                     'description' => $city['meta_description'],
                     'serviceType' => 'Prefabrik ev ve prefabrik yapı projelendirme, üretim, sevkiyat ve montaj hizmeti',
                     'provider' => array('@type' => 'Organization', 'name' => 'Egeser Prefabrik', 'url' => $base . '/'),
-                    'areaServed' => array('@type' => 'City', 'name' => $city['name'])
+                    'areaServed' => $parent
+                        ? array('@type' => 'City', 'name' => $city['name'], 'containedInPlace' => array('@type' => 'AdministrativeArea', 'name' => $parent['name']))
+                        : array('@type' => 'City', 'name' => $city['name'])
                 ),
                 array('@type' => 'FAQPage', 'mainEntity' => $faq)
             )

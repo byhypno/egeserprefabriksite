@@ -221,7 +221,13 @@ class ControllerStartupSeoUrl extends Controller {
 				'balikesir-prefabrik-ev' => 'balikesir',
 				'tr/balikesir-prefabrik-ev' => 'balikesir',
 				'mugla-prefabrik-ev' => 'mugla',
-				'tr/mugla-prefabrik-ev' => 'mugla'
+				'tr/mugla-prefabrik-ev' => 'mugla',
+				// Ilce sayfalari (yalnizca gercek proje teslim edilen ilceler)
+				'kemalpasa-prefabrik-ev' => 'kemalpasa',
+				'salihli-prefabrik-ev' => 'salihli',
+				'saruhanli-prefabrik-ev' => 'saruhanli',
+				'menderes-prefabrik-ev' => 'menderes',
+				'cigli-prefabrik-ev' => 'cigli'
 			);
 
 			if (isset($egeser_city_routes[$egeser_route])) {

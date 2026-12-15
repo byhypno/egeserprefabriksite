@@ -152,7 +152,12 @@ class ControllerExtensionFeedEgeserSitemap extends Controller {
 			'aydin-prefabrik-ev' => 'Aydın',
 			'usak-prefabrik-ev' => 'Uşak',
 			'balikesir-prefabrik-ev' => 'Balıkesir',
-			'mugla-prefabrik-ev' => 'Muğla'
+			'mugla-prefabrik-ev' => 'Muğla',
+			'kemalpasa-prefabrik-ev' => 'Kemalpaşa',
+			'salihli-prefabrik-ev' => 'Salihli',
+			'saruhanli-prefabrik-ev' => 'Saruhanlı',
+			'menderes-prefabrik-ev' => 'Menderes',
+			'cigli-prefabrik-ev' => 'Çiğli'
 		);
 		$references_query = $this->db->query("SELECT `setting` FROM `" . DB_PREFIX . "module` WHERE `code` = 'egeser_references' ORDER BY `module_id` ASC LIMIT 1");
 		if ($references_query->num_rows) {
@@ -211,7 +216,12 @@ class ControllerExtensionFeedEgeserSitemap extends Controller {
 			'aydin-prefabrik-ev',
 			'usak-prefabrik-ev',
 			'balikesir-prefabrik-ev',
-			'mugla-prefabrik-ev'
+			'mugla-prefabrik-ev',
+			'kemalpasa-prefabrik-ev',
+			'salihli-prefabrik-ev',
+			'saruhanli-prefabrik-ev',
+			'menderes-prefabrik-ev',
+			'cigli-prefabrik-ev'
 		);
 
 		foreach ($city_slugs as $city_slug) {
