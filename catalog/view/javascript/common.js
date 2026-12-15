@@ -38,7 +38,7 @@ $(document).ready(function() {
 
 		$('#form-currency input[name=\'code\']').val($(this).attr('name'));
 
-		$('#form-currency').submit();
+		$('#form-currency').trigger('submit');
 	});
 
 	// Language
@@ -47,7 +47,7 @@ $(document).ready(function() {
 
 		$('#form-language input[name=\'code\']').val($(this).attr('name'));
 
-		$('#form-language').submit();
+		$('#form-language').trigger('submit');
 	});
 
 	/* Search */
@@ -82,7 +82,7 @@ $(document).ready(function() {
 	});
 
 	// Product List
-	$('#list-view').click(function() {
+	$('#list-view').on('click', function() {
 		$('#content .product-grid > .clearfix').remove();
 
 		$('#content .row > .product-grid').attr('class', 'product-layout product-list col-xs-12');
@@ -93,7 +93,7 @@ $(document).ready(function() {
 	});
 
 	// Product Grid
-	$('#grid-view').click(function() {
+	$('#grid-view').on('click', function() {
 		// What a shame bootstrap does not take into account dynamically loaded columns
 		var cols = $('#column-right, #column-left').length;
 
@@ -331,7 +331,7 @@ var compare = {
 }
 
 /* Agree to Terms */
-$(document).delegate('.agree', 'click', function(e) {
+$(document).on('click', '.agree', function(e) {
 	e.preventDefault();
 
 	$('#modal-agree').remove();
@@ -483,7 +483,7 @@ $(document).delegate('.agree', 'click', function(e) {
 			}
 
 			$(this).after('<ul class="dropdown-menu"></ul>');
-			$(this).siblings('ul.dropdown-menu').delegate('a', 'click', $.proxy(this.click, this));
+			$(this).siblings('ul.dropdown-menu').on('click', 'a', $.proxy(this.click, this));
 
 		});
 	}
