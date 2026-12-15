@@ -39,7 +39,11 @@
             <small><?php echo htmlspecialchars($project['eyebrow'], ENT_QUOTES, 'UTF-8'); ?></small>
           <?php } ?>
 
+          <?php if (!empty($project['detail'])) { ?>
+          <h3><a class="egref__detail" href="<?php echo htmlspecialchars($project['detail'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></a></h3>
+          <?php } else { ?>
           <h3><?php echo htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
+          <?php } ?>
 
           <?php if ($project['location'] || $project['size']) { ?>
           <div class="egref__meta">
@@ -96,7 +100,8 @@
             'description' => $project['description'],
             'location' => $project['location'],
             'size' => $project['size'],
-            'link' => $project['link']
+            'link' => !empty($project['detail']) ? $project['detail'] : $project['link'],
+            'internal' => !empty($project['detail'])
           );
         }
         echo json_encode($lightbox_data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
@@ -132,7 +137,13 @@
         if (d.size) { var s2 = document.createElement('span'); s2.textContent = d.size; metaEl.appendChild(s2); }
         metaEl.style.display = (d.location || d.size) ? '' : 'none';
 
-        if (d.link) { linkEl.href = d.link; linkEl.style.display = ''; } else { linkEl.style.display = 'none'; }
+        if (d.link) {
+          linkEl.href = d.link;
+          linkEl.style.display = '';
+          linkEl.textContent = d.internal ? 'Proje detayını gör ' : 'Projeyi İncele ';
+          var arrow = document.createElement('span'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '→'; linkEl.appendChild(arrow);
+          if (d.internal) { linkEl.removeAttribute('target'); linkEl.removeAttribute('rel'); } else { linkEl.target = '_blank'; linkEl.rel = 'noopener'; }
+        } else { linkEl.style.display = 'none'; }
       }
 
       function open(i){

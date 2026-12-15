@@ -177,6 +177,24 @@ class ControllerExtensionFeedEgeserSitemap extends Controller {
 			$this->addUrl($urls, rtrim($this->config->get('config_url'), '/') . '/projelerimiz', '', 'monthly', '0.6', $project_images);
 		}
 
+		// EGESER - Yayindaki proje detay sayfalari (/projelerimiz/{adres}) ve fotograflari.
+		$this->load->model('extension/module/egeser_project');
+		foreach ($this->model_extension_module_egeser_project->getPublished() as $published) {
+			$detail_images = array();
+			$detail_files = array($published['card']['image']);
+			$detail_gallery = json_decode($published['page']['gallery'], true);
+			if (is_array($detail_gallery)) {
+				$detail_files = array_merge($detail_files, $detail_gallery);
+			}
+			foreach (array_unique($detail_files) as $detail_file) {
+				if ($detail_file !== '' && is_file(DIR_IMAGE . $detail_file)) {
+					$detail_images[] = array($detail_file, 1200, 900, true);
+				}
+			}
+			$detail_lastmod = !empty($published['page']['date_modified']) && $published['page']['date_modified'] !== '0000-00-00 00:00:00' ? date('Y-m-d', strtotime($published['page']['date_modified'])) : '';
+			$this->addUrl($urls, $published['url'], $detail_lastmod, 'monthly', '0.6', $detail_images);
+		}
+
 		// Özel iletişim SEO URL'si
 		$this->addUrl(
 			$urls,

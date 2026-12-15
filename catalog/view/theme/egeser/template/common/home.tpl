@@ -1789,6 +1789,21 @@ if (defined('DB_HOSTNAME') && defined('DB_USERNAME') && defined('DB_PASSWORD') &
     if ($eh12_bs_res && mysqli_num_rows($eh12_bs_res)) {
       $eh12_bs_row = mysqli_fetch_assoc($eh12_bs_res);
       $eh12_bs_setting = json_decode($eh12_bs_row['setting'], true);
+      // EGESER - Yayindaki proje detay sayfalari: kart o sayfaya baglanir.
+      $eh12_bs_detail = array();
+      if (defined('DIR_SYSTEM') && is_file(DIR_SYSTEM . 'library/egeser_project.php')) {
+        require_once(DIR_SYSTEM . 'library/egeser_project.php');
+        try {
+          $eh12_bs_pres = @mysqli_query($eh12_bs_conn, "SELECT `uid`, `status`, `slug`, `content` FROM `" . $eh12_bs_prefix . "egeser_project_page` WHERE `status` = 1 AND `slug` <> ''");
+        } catch (\Exception $eh12_bs_pe) {
+          $eh12_bs_pres = false;
+        }
+        if ($eh12_bs_pres) {
+          while ($eh12_bs_prow = mysqli_fetch_assoc($eh12_bs_pres)) {
+            $eh12_bs_detail[$eh12_bs_prow['uid']] = $eh12_bs_prow;
+          }
+        }
+      }
       if (is_array($eh12_bs_setting) && !empty($eh12_bs_setting['projects']) && is_array($eh12_bs_setting['projects'])) {
         foreach ($eh12_bs_setting['projects'] as $eh12_bs_p) {
           if (empty($eh12_bs_p['enabled']) || empty($eh12_bs_p['image'])) {
@@ -1804,7 +1819,7 @@ if (defined('DB_HOSTNAME') && defined('DB_USERNAME') && defined('DB_PASSWORD') &
             'title' => isset($eh12_bs_p['title']) ? $eh12_bs_p['title'] : '',
             'type' => isset($eh12_bs_p['type']) ? $eh12_bs_p['type'] : (isset($eh12_bs_p['eyebrow']) ? $eh12_bs_p['eyebrow'] : ''),
             'location' => isset($eh12_bs_p['location']) ? $eh12_bs_p['location'] : '',
-            'link' => !empty($eh12_bs_p['link']) ? $eh12_bs_p['link'] : '/projelerimiz'
+            'link' => (!empty($eh12_bs_p['uid']) && isset($eh12_bs_detail[$eh12_bs_p['uid']]) && EgeserProject::isPublishable($eh12_bs_p, $eh12_bs_detail[$eh12_bs_p['uid']])) ? '/projelerimiz/' . $eh12_bs_detail[$eh12_bs_p['uid']]['slug'] : (!empty($eh12_bs_p['link']) ? $eh12_bs_p['link'] : '/projelerimiz')
           );
           if (count($eh12_bs_items) >= 16) {
             break;

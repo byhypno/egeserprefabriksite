@@ -60,6 +60,8 @@
             </div>
           </div>
 
+          <p class="text-info"><i class="fa fa-file-text-o"></i> Her proje için uzun açıklama, galeri ve ayrı sayfa: <a href="<?php echo $project_pages_url; ?>">Katalog → Proje Detay Sayfaları</a>. Kartın görseli, başlığı, konumu ve alanı burada kalır.</p>
+
           <p class="text-muted"><i class="fa fa-arrows"></i> Kartların sırasını değiştirmek için başlıktaki tutamaçtan sürükleyip bırakın. Sitede projeler bu sırayla görünür.</p>
 
           <div id="egref-sortable">
@@ -71,6 +73,7 @@
               <label class="pull-right" style="font-weight:normal">
                 <input type="checkbox" name="projects[<?php echo $i; ?>][enabled]" value="1" <?php echo !empty($project['enabled']) ? 'checked="checked"' : ''; ?>> Aktif
               </label>
+              <input type="hidden" name="projects[<?php echo $i; ?>][uid]" value="<?php echo htmlspecialchars($project['uid'], ENT_QUOTES, 'UTF-8'); ?>">
             </div>
 
             <div class="panel-body">

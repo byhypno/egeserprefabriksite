@@ -90,6 +90,12 @@ class ControllerExtensionModuleEgeserReferences extends Controller {
         $module_info = array();
 
         if (isset($this->request->get['module_id']) && ($this->request->server['REQUEST_METHOD'] != 'POST')) {
+            // EGESER - Proje detay sayfalari icin her karta kalici uid (form acilmadan once).
+            $this->load->model('catalog/egeser_project_page');
+            if ((int)$this->request->get['module_id'] === $this->model_catalog_egeser_project_page->getReferencesModuleId()) {
+                $this->model_catalog_egeser_project_page->getCards();
+            }
+
             $module_info = $this->model_extension_module->getModule((int)$this->request->get['module_id']);
         }
 
@@ -114,6 +120,7 @@ class ControllerExtensionModuleEgeserReferences extends Controller {
             : (isset($module_info['projects']) && is_array($module_info['projects']) ? $module_info['projects'] : array());
 
         $defaults = array(
+            'uid' => '',
             'enabled' => 1,
             'image' => '',
             'eyebrow' => '',
@@ -172,6 +179,7 @@ class ControllerExtensionModuleEgeserReferences extends Controller {
         $data['placeholder'] = $this->model_tool_image->resize('no_image.png', 220, 220);
         $data['placeholder_partner'] = $this->model_tool_image->resize('no_image.png', 180, 90);
         $data['token'] = $this->session->data['token'];
+        $data['project_pages_url'] = $this->url->link('catalog/egeser_project_page', 'token=' . $this->session->data['token'], true);
 
         $data['header'] = $this->load->controller('common/header');
         $data['column_left'] = $this->load->controller('common/column_left');
@@ -206,11 +214,29 @@ class ControllerExtensionModuleEgeserReferences extends Controller {
         $output['title'] = isset($input['title']) ? trim(strip_tags($input['title'])) : '';
         $output['subtitle'] = isset($input['subtitle']) ? trim(strip_tags($input['subtitle'])) : '';
         $output['projects'] = array();
+        $used_uids = array();
+
+        require_once(DIR_SYSTEM . 'library/egeser_project.php');
 
         for ($i = 0; $i < 60; $i++) {
             $row = isset($input['projects'][$i]) && is_array($input['projects'][$i]) ? $input['projects'][$i] : array();
 
+            // EGESER - Kalici kart kimligi: proje detay sayfasi bu degerle eslesir.
+            $uid = isset($row['uid']) ? preg_replace('/[^a-f0-9]/', '', strtolower($row['uid'])) : '';
+            $has_content = (isset($row['title']) && trim($row['title']) !== '') || (isset($row['image']) && trim($row['image']) !== '');
+
+            if (($uid === '' && $has_content) || ($uid !== '' && isset($used_uids[$uid]))) {
+                do {
+                    $uid = EgeserProject::newUid();
+                } while (isset($used_uids[$uid]));
+            }
+
+            if ($uid !== '') {
+                $used_uids[$uid] = true;
+            }
+
             $output['projects'][$i] = array(
+                'uid' => $uid,
                 'enabled' => !empty($row['enabled']) ? 1 : 0,
                 'image' => isset($row['image']) ? trim($row['image']) : '',
                 'eyebrow' => isset($row['eyebrow']) ? trim(strip_tags($row['eyebrow'])) : '',

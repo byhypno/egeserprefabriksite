@@ -7,6 +7,10 @@ class ControllerExtensionModuleEgeserReferences extends Controller {
 
         $projects = array();
 
+        // EGESER - Yayindaki proje detay sayfalari (uid => adres).
+        $this->load->model('extension/module/egeser_project');
+        $detail_urls = $this->model_extension_module_egeser_project->getUrlMap();
+
         if (!empty($setting['projects']) && is_array($setting['projects'])) {
             $this->load->model('tool/image');
 
@@ -44,7 +48,8 @@ class ControllerExtensionModuleEgeserReferences extends Controller {
                     'description' => isset($project['description']) ? $project['description'] : '',
                     'location' => isset($project['location']) ? $project['location'] : '',
                     'size' => isset($project['size']) ? $project['size'] : '',
-                    'link' => $link
+                    'link' => $link,
+                    'detail' => (!empty($project['uid']) && isset($detail_urls[$project['uid']])) ? $detail_urls[$project['uid']] : ''
                 );
 
                 if (count($projects) >= 60) {

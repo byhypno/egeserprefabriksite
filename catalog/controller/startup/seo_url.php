@@ -230,6 +230,21 @@ class ControllerStartupSeoUrl extends Controller {
 				return;
 			}
 
+			// EGESER - Proje detay sayfalari: /projelerimiz/{adres}
+			// Yalnizca yayindaki projeler acilir; kontrol information/egeser_project icinde.
+			if (strpos($egeser_route, 'projelerimiz/') === 0) {
+				$egeser_project_slug = substr($egeser_route, 13);
+
+				if ($egeser_project_slug !== '' && preg_match('/^[a-z0-9-]+$/', $egeser_project_slug)) {
+					$this->request->get['route'] = 'information/egeser_project';
+					$this->request->get['project_slug'] = $egeser_project_slug;
+					return;
+				}
+
+				$this->request->get['route'] = 'error/not_found';
+				return;
+			}
+
 			// EGESER Paket 4A - Blog temiz URL'leri
 			// /blog -> blog listesi
 			// /blog/{slug} -> eski siteden korunan blog yazısı

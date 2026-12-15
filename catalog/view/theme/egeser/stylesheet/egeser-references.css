@@ -20,6 +20,7 @@
 .egref__body{padding:14px 15px 16px}
 .egref__body small{display:block;color:var(--orange);font-weight:900;font-size:10px;letter-spacing:.08em;margin-bottom:6px}
 .egref__body h3{margin:0 0 8px;font-size:14.5px;line-height:1.3;font-weight:800}
+.egref__detail{color:inherit;text-decoration:none;background-image:linear-gradient(var(--red),var(--red));background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .2s,color .2s}.egref__detail:after{content:" ›";color:var(--red)}.egref__detail:hover,.egref__detail:focus-visible{color:var(--red);background-size:100% 2px}
 .egref__meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:0}
 .egref__meta span{font-size:10.5px;padding:4px 9px;border-radius:999px;background:var(--soft);color:#555;font-weight:700}
 .egref__link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:var(--red);font-weight:800;font-size:13px;text-decoration:none}

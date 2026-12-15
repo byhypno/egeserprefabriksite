@@ -104,6 +104,15 @@ class ControllerCommonColumnLeft extends Controller {
 				);
 			}
 
+			// EGESER - Proje detay sayfalari (/projelerimiz/...)
+			if ($this->user->hasPermission('access', 'catalog/product')) {
+				$catalog[] = array(
+					'name'     => 'Proje Detay Sayfaları',
+					'href'     => $this->url->link('catalog/egeser_project_page', 'token=' . $this->session->data['token'], true),
+					'children' => array()
+				);
+			}
+
 			if ($this->user->hasPermission('access', 'catalog/recurring')) {
 				$catalog[] = array(
 					'name'	   => $this->language->get('text_recurring'),
