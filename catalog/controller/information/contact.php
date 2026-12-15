@@ -53,6 +53,41 @@ class ControllerInformationContact extends Controller {
 			$html .= '<p><strong>Talep Türü:</strong> ' . htmlspecialchars($project_type !== '' ? $project_type : '-', ENT_QUOTES, 'UTF-8') . '</p>';
 			$html .= '<p><strong>Mesaj:</strong><br>' . nl2br(htmlspecialchars($enquiry, ENT_QUOTES, 'UTF-8')) . '</p>';
 
+			// EGESER - Talep once panele kaydedilir; e-posta gonderimi basarisiz olsa
+			// bile talep kaybolmaz (urun teklif formuyla ayni davranis).
+			$lead_id = 0;
+			$this->load->model('extension/module/egeser_lead');
+			try {
+				$lead_id = $this->model_extension_module_egeser_lead->addLead(array(
+					'customer_type' => ($project_type === 'Kurumsal Prefabrik Yapı') ? 'Kurumsal' : 'Bireysel',
+					'company'       => '',
+					'name'          => $name,
+					'phone'         => $telephone,
+					'email'         => $email,
+					'project_type'  => ($project_type !== '' ? $project_type : 'İletişim Formu'),
+					'location'      => '',
+					'area'          => '',
+					'product_id'    => 0,
+					'product_name'  => '',
+					'message'       => $enquiry,
+					'source'        => 'İletişim Formu',
+					'page_url'      => rtrim($this->config->get('config_url'), '/') . '/iletisim',
+					'utm_source'    => '',
+					'utm_medium'    => '',
+					'utm_campaign'  => '',
+					'consent'       => 1
+				));
+			} catch (Exception $e) {
+				$this->log->write('EGESER CONTACT LEAD SAVE ERROR | ' . $e->getMessage());
+			}
+
+			if ($lead_id) {
+				$subject = '[İLETİŞİM #' . $lead_id . '] ' . $subject;
+				$text = "Lead ID: " . $lead_id . "\n" . $text;
+				$html = '<p><strong>Lead ID:</strong> ' . $lead_id . '</p>' . $html;
+			}
+
+			$mail_ok = false;
 			try {
 				$mail = new Mail();
 				$mail->protocol = $this->config->get('config_mail_protocol');
@@ -79,13 +114,26 @@ class ControllerInformationContact extends Controller {
 				}
 
 				$mail->send();
+				$mail_ok = true;
 
 				$this->log->write(
-					'EGESER CONTACT MAIL OK | to=' . $to .
+					'EGESER CONTACT MAIL OK | lead=' . $lead_id . ' | to=' . $to .
 					' | from=' . $from .
 					' | reply-to=' . $email
 				);
+			} catch (Exception $e) {
+				$this->log->write('EGESER CONTACT MAIL ERROR | lead=' . $lead_id . ' | ' . $e->getMessage());
+			}
 
+			if ($lead_id) {
+				$this->model_extension_module_egeser_lead->updateMailStatus(
+					$lead_id,
+					$mail_ok ? 'sent' : 'failed',
+					$mail_ok ? '' : 'İletişim formu e-postası gönderilemedi (ayrıntı: Hata Kayıtları).'
+				);
+			}
+
+			if ($mail_ok || $lead_id) {
 				// Token tek kullanımlık olsun.
 				unset($this->session->data['egeser_contact_csrf']);
 
@@ -96,6 +144,9 @@ class ControllerInformationContact extends Controller {
 					$egeser_tracker->trackClientEvent('contact_form_submit', array(
 						'page_url' => rtrim($this->config->get('config_url'), '/') . '/iletisim'
 					));
+					if ($lead_id) {
+						$egeser_tracker->attachLead($lead_id);
+					}
 				} catch (Exception $e) {
 					$this->log->write('Egeser Visitor Tracker (contact_form_submit) error: ' . $e->getMessage());
 				}
@@ -103,12 +154,18 @@ class ControllerInformationContact extends Controller {
 				// EGESER - Basari sayfasinda GA4/Ads "lead" olayi bir kez gonderilsin (bkz. common/header).
 				$this->session->data['egeser_lead_success'] = 'contact_page';
 
+				// Basari sayfasinda gosterilecek bilgiler (bir kez).
+				$this->session->data['egeser_contact_done'] = array(
+					'lead_id' => (int)$lead_id,
+					'name'    => $name,
+					'type'    => $project_type
+				);
+
 				$this->response->redirect($this->url->link('information/contact/success'));
 				return;
-			} catch (Exception $e) {
-				$this->log->write('EGESER CONTACT MAIL ERROR | ' . $e->getMessage());
-				$this->error['send'] = 'Mesaj gönderilirken bir sorun oluştu. Lütfen tekrar deneyin veya telefon/WhatsApp üzerinden bize ulaşın.';
 			}
+
+			$this->error['send'] = 'Mesaj gönderilirken bir sorun oluştu. Lütfen tekrar deneyin veya telefon/WhatsApp üzerinden bize ulaşın.';
 		}
 
 		// EGESER sabit iletisim bilgileri (kullanici tarafindan teyitli).
@@ -330,12 +387,24 @@ class ControllerInformationContact extends Controller {
 
 	public function success() {
 		$this->load->language('information/contact');
+		require_once(DIR_SYSTEM . 'library/egeser_contact.php');
 
 		// EGESER - Form başarı sayfası arama motorlarında indekslenmesin.
 		$this->response->addHeader('X-Robots-Tag: noindex, follow');
 
-		$this->document->setTitle($this->language->get('heading_title'));
+		$this->document->setTitle('Mesajınız Alındı | Egeser Prefabrik');
 		$this->document->addLink(rtrim($this->config->get('config_url'), '/') . '/iletisim', 'canonical');
+
+		$done = isset($this->session->data['egeser_contact_done']) && is_array($this->session->data['egeser_contact_done'])
+			? $this->session->data['egeser_contact_done']
+			: array();
+		unset($this->session->data['egeser_contact_done']);
+
+		$data['lead_id'] = !empty($done['lead_id']) ? (int)$done['lead_id'] : 0;
+		$full_name = !empty($done['name']) ? trim((string)$done['name']) : '';
+		$parts = preg_split('/\s+/u', $full_name);
+		$data['first_name'] = ($full_name !== '' && !empty($parts[0])) ? $parts[0] : '';
+		$data['request_type'] = !empty($done['type']) ? (string)$done['type'] : '';
 
 		$data['breadcrumbs'] = array();
 
@@ -346,13 +415,12 @@ class ControllerInformationContact extends Controller {
 
 		$data['breadcrumbs'][] = array(
 			'text' => $this->language->get('heading_title'),
-			'href' => $this->url->link('information/contact')
+			'href' => '/iletisim'
 		);
 
-		$data['heading_title'] = $this->language->get('heading_title');
-		$data['text_message'] = $this->language->get('text_success');
-		$data['button_continue'] = $this->language->get('button_continue');
-		$data['continue'] = '/';
+		$data['egeser_whatsapp'] = EgeserContact::WHATSAPP;
+		$data['wa_text'] = 'Merhaba Egeser Prefabrik, web sitenizden iletişim formu gönderdim'
+			. ($data['lead_id'] ? ' (talep no #' . $data['lead_id'] . ')' : '') . '.';
 
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['column_right'] = $this->load->controller('common/column_right');
@@ -361,6 +429,6 @@ class ControllerInformationContact extends Controller {
 		$data['footer'] = $this->load->controller('common/footer');
 		$data['header'] = $this->load->controller('common/header');
 
-		$this->response->setOutput($this->load->view('common/success', $data));
+		$this->response->setOutput($this->load->view('information/contact_success', $data));
 	}
 }
