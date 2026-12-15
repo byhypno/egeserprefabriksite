@@ -96,7 +96,13 @@ class ControllerInformationEgeserCity extends Controller {
         $filtered_setting = $setting;
         $filtered_setting['projects'] = $matched;
         $filtered_setting['partners'] = array();
-        $filtered_setting['title'] = $city['name'] . '\'de tamamladığımız projeler.';
+        // EGESER - Bulunma eki ile adin uyumu (Manisa'da, Usak'ta, Izmir'de).
+        $locative = array(
+            'İzmir' => 'İzmir’de', 'Manisa' => 'Manisa’da', 'Aydın' => 'Aydın’da',
+            'Uşak' => 'Uşak’ta', 'Balıkesir' => 'Balıkesir’de', 'Muğla' => 'Muğla’da'
+        );
+        $city_loc = isset($locative[$city['name']]) ? $locative[$city['name']] : $city['name'] . ' bölgesinde';
+        $filtered_setting['title'] = $city_loc . ' tamamladığımız projeler.';
         $filtered_setting['subtitle'] = $city['name'] . ' ve çevresinde daha önce uyguladığımız bireysel ve kurumsal prefabrik yapı projelerinden seçmeler.';
 
         return $this->load->controller('extension/module/egeser_references', $filtered_setting);
