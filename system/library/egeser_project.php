@@ -132,6 +132,11 @@ class EgeserProject {
         $loc = self::parseLocation(isset($card['location']) ? $card['location'] : '');
         $pieces = array();
 
+        // Koy / mahalle varsa adreste de gecsin (ayni ilcede birden fazla proje ayrissin).
+        if ($loc['detail'] !== '') {
+            $pieces[] = preg_replace('/\s+(Köyü|Köy|Mahallesi|Mah\.?)$/u', '', $loc['detail']);
+        }
+
         if ($loc['district'] !== '') {
             $pieces[] = $loc['district'];
         }
@@ -151,23 +156,23 @@ class EgeserProject {
     public static function defaultH1($card) {
         $title = isset($card['title']) ? trim($card['title']) : '';
         $loc = self::parseLocation(isset($card['location']) ? $card['location'] : '');
-        $place = array();
-
-        if ($loc['district'] !== '') {
-            $place[] = $loc['district'];
-        }
-
-        if ($loc['city'] !== '') {
-            $place[] = $loc['city'];
-        }
-
-        // Baslikta konum zaten geciyorsa tekrar etme.
         $title_l = mb_strtolower($title, 'UTF-8');
-        $place = array_values(array_filter($place, function ($p) use ($title_l) {
-            return mb_strpos($title_l, mb_strtolower($p, 'UTF-8')) === false;
-        }));
+        $keep = function ($p) use ($title_l) {
+            return $p !== '' && mb_strpos($title_l, mb_strtolower($p, 'UTF-8')) === false;
+        };
 
-        return $place ? $title . ' – ' . implode(', ', $place) : $title;
+        // "Damlacık, Kemalpaşa / İzmir" ya da "Bornova, İzmir"
+        $detail = preg_replace('/\s+(Köyü|Köy|Mahallesi|Mah\.?)$/u', '', $loc['detail']);
+        $left = array_values(array_filter(array($detail, $loc['district']), $keep));
+        $city = $keep($loc['city']) ? $loc['city'] : '';
+
+        if ($left && $city !== '') {
+            $place = implode(', ', $left) . ($detail !== '' && count($left) === 2 ? ' / ' : ', ') . $city;
+        } else {
+            $place = $left ? implode(', ', $left) : $city;
+        }
+
+        return $place !== '' ? $title . ' – ' . $place : $title;
     }
 
     /** Admin'den gelen HTML'i guvenli etiketlerle sinirlar. */
