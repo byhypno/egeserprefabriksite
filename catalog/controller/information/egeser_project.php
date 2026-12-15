@@ -69,6 +69,9 @@ class ControllerInformationEgeserProject extends Controller {
             return $this->notFound();
         }
 
+        // Paylasim onizlemesi (og:image / twitter:image) proje kapak fotografi olsun.
+        $this->document->setImage($images[0]['main']);
+
         // Bilgi seridi: yalnizca dolu olanlar.
         $facts = array();
         $location_label = EgeserProject::locationLabel($loc);
