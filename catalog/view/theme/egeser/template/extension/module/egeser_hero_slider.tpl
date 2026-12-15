@@ -7,6 +7,7 @@
   <?php foreach ($slides as $i => $slide) { ?>
     <span
       data-image="<?php echo htmlspecialchars($slide['image'], ENT_QUOTES, 'UTF-8'); ?>"
+      data-srcset="<?php echo !empty($slide['image_720']) ? htmlspecialchars($slide['image_720'] . ' 720w, ' . $slide['image'] . ' 960w', ENT_QUOTES, 'UTF-8') : ''; ?>"
       data-alt="<?php echo htmlspecialchars($slide['alt'], ENT_QUOTES, 'UTF-8'); ?>"
       data-link="<?php echo htmlspecialchars($slide['link'], ENT_QUOTES, 'UTF-8'); ?>"></span>
   <?php } ?>
@@ -15,6 +16,9 @@
 <script>
 (function(){
   'use strict';
+
+  /* EGESER - Gorselin ekrandaki genisligi: dar ekranda tam genislik, masaustunde ~560px. */
+  var HERO_SIZES = '(max-width: 991px) 100vw, 560px';
 
   function mountEgeserHeroSlider(){
     var source = document.querySelector('[data-egeser-hero-slider]:not([data-mounted="1"])');
@@ -76,11 +80,14 @@
       /* EGESER - Ana sayfa ilk gorseli HTML'de hazir gonderir (img.eh12-hero-lcp); varsa yeniden kullanilir. */
       var pre = idx === 0 ? target.querySelector('img.eh12-hero-lcp') : null;
       var img = pre || document.createElement('img');
+      var srcset = span.getAttribute('data-srcset') || '';
       if (pre) {
         pre.classList.remove('eh12-hero-lcp');
       } else if (idx === 0) {
+        if (srcset) { img.sizes = HERO_SIZES; img.srcset = srcset; }
         img.src = span.getAttribute('data-image');
       } else {
+        if (srcset) { img.sizes = HERO_SIZES; img.setAttribute('data-srcset', srcset); }
         img.setAttribute('data-src', span.getAttribute('data-image'));
       }
       img.alt = span.getAttribute('data-alt') || 'Egeser Prefabrik proje görseli';
@@ -109,7 +116,11 @@
 
     function ensure(i){
       var im = slides[i] && slides[i].querySelector('img[data-src]');
-      if (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }
+      if (im) {
+        if (im.getAttribute('data-srcset')) { im.srcset = im.getAttribute('data-srcset'); im.removeAttribute('data-srcset'); }
+        im.src = im.getAttribute('data-src');
+        im.removeAttribute('data-src');
+      }
     }
 
     function next(){

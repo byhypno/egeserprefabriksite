@@ -1409,9 +1409,11 @@ $eh12_hero_href = '';
 // EGESER - Ilk slider gorseli sunucu tarafinda HTML'e yazilir (LCP icin JS beklenmez).
 $eh12_hero_slide = '';
 $eh12_hero_slide_alt = '';
-if (!empty($content_top) && preg_match('/data-image="([^"]+)"(?:[^>]*?data-alt="([^"]*)")?/', $content_top, $eh12_m)) {
+$eh12_hero_slide_srcset = '';
+if (!empty($content_top) && preg_match('/data-image="([^"]+)"(?:[^>]*?data-srcset="([^"]*)")?(?:[^>]*?data-alt="([^"]*)")?/', $content_top, $eh12_m)) {
     $eh12_hero_slide = html_entity_decode($eh12_m[1], ENT_QUOTES, 'UTF-8');
-    $eh12_hero_slide_alt = isset($eh12_m[2]) ? html_entity_decode($eh12_m[2], ENT_QUOTES, 'UTF-8') : '';
+    $eh12_hero_slide_srcset = isset($eh12_m[2]) ? html_entity_decode($eh12_m[2], ENT_QUOTES, 'UTF-8') : '';
+    $eh12_hero_slide_alt = isset($eh12_m[3]) ? html_entity_decode($eh12_m[3], ENT_QUOTES, 'UTF-8') : '';
 }
 $eh12_hero_name = 'Prefabrik Yapı Çözümleri';
 if (!empty($egeser_featured_products) && is_array($egeser_featured_products)) {
@@ -1656,7 +1658,7 @@ unset($eh13_graph_item);
       <?php if ($eh12_hero_image) { ?>
         <img src="<?php echo htmlspecialchars($eh12_hero_image, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($eh12_hero_name, ENT_QUOTES, 'UTF-8'); ?>" width="780" height="585" fetchpriority="high" decoding="async">
       <?php } elseif ($eh12_hero_slide) { ?>
-        <img class="eh12-hero-lcp" src="<?php echo htmlspecialchars($eh12_hero_slide, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($eh12_hero_slide_alt ? $eh12_hero_slide_alt : 'Egeser Prefabrik proje görseli', ENT_QUOTES, 'UTF-8'); ?>" width="960" height="960" fetchpriority="high" decoding="async">
+        <img class="eh12-hero-lcp" src="<?php echo htmlspecialchars($eh12_hero_slide, ENT_QUOTES, 'UTF-8'); ?>"<?php if ($eh12_hero_slide_srcset) { ?> srcset="<?php echo htmlspecialchars($eh12_hero_slide_srcset, ENT_QUOTES, 'UTF-8'); ?>" sizes="(max-width: 991px) 100vw, 560px"<?php } ?> alt="<?php echo htmlspecialchars($eh12_hero_slide_alt ? $eh12_hero_slide_alt : 'Egeser Prefabrik proje görseli', ENT_QUOTES, 'UTF-8'); ?>" width="960" height="960" fetchpriority="high" decoding="async">
       <?php } else { ?>
         <div class="eh12-hero-media__placeholder" aria-hidden="true"></div>
       <?php } ?>
@@ -1797,6 +1799,8 @@ if (defined('DB_HOSTNAME') && defined('DB_USERNAME') && defined('DB_PASSWORD') &
           }
           $eh12_bs_items[] = array(
             'image' => 'image/' . eh12_bs_resize(DIR_IMAGE, $eh12_bs_p['image'], 300, 380),
+            // EGESER - Kart ekranda ~142x180 gorunur; 1x ekranlar icin kucuk kopya (srcset).
+            'image_150' => 'image/' . eh12_bs_resize(DIR_IMAGE, $eh12_bs_p['image'], 150, 190),
             'title' => isset($eh12_bs_p['title']) ? $eh12_bs_p['title'] : '',
             'type' => isset($eh12_bs_p['type']) ? $eh12_bs_p['type'] : (isset($eh12_bs_p['eyebrow']) ? $eh12_bs_p['eyebrow'] : ''),
             'location' => isset($eh12_bs_p['location']) ? $eh12_bs_p['location'] : '',
@@ -1822,7 +1826,7 @@ if (defined('DB_HOSTNAME') && defined('DB_USERNAME') && defined('DB_PASSWORD') &
       <div class="eh12-bestsellers__track">
         <?php foreach ($eh12_bs_items as $eh12_bs_item) { ?>
         <a class="eh12-bestsellers__item" href="<?php echo htmlspecialchars($eh12_bs_item['link'], ENT_QUOTES, 'UTF-8'); ?>">
-          <img src="<?php echo htmlspecialchars($eh12_bs_item['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($eh12_bs_item['title'], ENT_QUOTES, 'UTF-8'); ?>" width="150" height="190" loading="lazy" decoding="async">
+          <img src="<?php echo htmlspecialchars($eh12_bs_item['image'], ENT_QUOTES, 'UTF-8'); ?>" srcset="<?php echo htmlspecialchars($eh12_bs_item['image_150'] . ' 150w, ' . $eh12_bs_item['image'] . ' 300w', ENT_QUOTES, 'UTF-8'); ?>" sizes="(max-width: 640px) 112px, 142px" alt="<?php echo htmlspecialchars($eh12_bs_item['title'], ENT_QUOTES, 'UTF-8'); ?>" width="150" height="190" loading="lazy" decoding="async">
           <?php if (!empty($eh12_bs_item['title']) || !empty($eh12_bs_item['location'])) { ?>
           <span class="eh12-bestsellers__cap">
             <?php if (!empty($eh12_bs_item['title'])) { ?><b><?php echo htmlspecialchars($eh12_bs_item['title'], ENT_QUOTES, 'UTF-8'); ?></b><?php } ?>

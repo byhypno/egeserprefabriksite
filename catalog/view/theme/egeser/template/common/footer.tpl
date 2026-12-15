@@ -162,6 +162,9 @@ $eg112_linkedin_footer = 'https://tr.linkedin.com/company/egeser-konteyner-prefa
     img.alt = headerLogo.getAttribute('alt') || 'Egeser Prefabrik';
     img.loading = 'lazy';
     img.decoding = 'async';
+    /* EGESER - Boyut bilgisi: yer ayrilir, kayma olmaz (CSS gorunen boyutu belirler). */
+    img.width = parseInt(headerLogo.getAttribute('width'), 10) || 196;
+    img.height = parseInt(headerLogo.getAttribute('height'), 10) || 58;
 
     img.onload = function(){
       slot.setAttribute('data-mounted','1');
