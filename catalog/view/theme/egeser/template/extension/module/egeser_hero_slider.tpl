@@ -17,8 +17,8 @@
 (function(){
   'use strict';
 
-  /* EGESER - Gorselin ekrandaki genisligi: dar ekranda tam genislik, masaustunde ~560px. */
-  var HERO_SIZES = '(max-width: 991px) 100vw, 560px';
+  /* EGESER - Gorselin ekrandaki genisligi: 1100px'e kadar ekran genisligi - 32px, daha genis ekranda 552px. */
+  var HERO_SIZES = '(max-width: 1100px) calc(100vw - 32px), 552px';
 
   function mountEgeserHeroSlider(){
     var source = document.querySelector('[data-egeser-hero-slider]:not([data-mounted="1"])');

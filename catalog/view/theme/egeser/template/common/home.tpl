@@ -1658,7 +1658,7 @@ unset($eh13_graph_item);
       <?php if ($eh12_hero_image) { ?>
         <img src="<?php echo htmlspecialchars($eh12_hero_image, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($eh12_hero_name, ENT_QUOTES, 'UTF-8'); ?>" width="780" height="585" fetchpriority="high" decoding="async">
       <?php } elseif ($eh12_hero_slide) { ?>
-        <img class="eh12-hero-lcp" src="<?php echo htmlspecialchars($eh12_hero_slide, ENT_QUOTES, 'UTF-8'); ?>"<?php if ($eh12_hero_slide_srcset) { ?> srcset="<?php echo htmlspecialchars($eh12_hero_slide_srcset, ENT_QUOTES, 'UTF-8'); ?>" sizes="(max-width: 991px) 100vw, 560px"<?php } ?> alt="<?php echo htmlspecialchars($eh12_hero_slide_alt ? $eh12_hero_slide_alt : 'Egeser Prefabrik proje görseli', ENT_QUOTES, 'UTF-8'); ?>" width="960" height="960" fetchpriority="high" decoding="async">
+        <img class="eh12-hero-lcp" src="<?php echo htmlspecialchars($eh12_hero_slide, ENT_QUOTES, 'UTF-8'); ?>"<?php if ($eh12_hero_slide_srcset) { ?> srcset="<?php echo htmlspecialchars($eh12_hero_slide_srcset, ENT_QUOTES, 'UTF-8'); ?>" sizes="(max-width: 1100px) calc(100vw - 32px), 552px"<?php } ?> alt="<?php echo htmlspecialchars($eh12_hero_slide_alt ? $eh12_hero_slide_alt : 'Egeser Prefabrik proje görseli', ENT_QUOTES, 'UTF-8'); ?>" width="960" height="960" fetchpriority="high" decoding="async">
       <?php } else { ?>
         <div class="eh12-hero-media__placeholder" aria-hidden="true"></div>
       <?php } ?>
