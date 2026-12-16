@@ -1062,7 +1062,7 @@ $eg_wa_href = $eg_wa_phone !== ''
         <div class="eg11-cost-inner">
           <div>
             <span class="eg11-label"><?php echo htmlspecialchars($eg_pricing_eyebrow, ENT_QUOTES, 'UTF-8'); ?></span>
-            <h2>Bu evin size özel maliyetini birlikte netleştirelim.</h2>
+            <h2><?php echo htmlspecialchars($eg_pricing_title, ENT_QUOTES, 'UTF-8'); ?></h2>
             <p>Prefabrik yapı fiyatı yalnızca m² üzerinden hesaplanmaz. Plan, teknik kapsam, lokasyon, sevkiyat ve montaj koşulları toplam maliyeti etkiler.</p>
             <div style="margin-top:20px"><a class="eg11-btn eg11-btn--red" href="#eg-lead">Proje Teklifi Al</a></div>
           </div>
@@ -1201,7 +1201,7 @@ $eg_wa_href = $eg_wa_phone !== ''
             <?php if ($thumb) { ?>
               <img src="<?php echo $thumb; ?>" alt="<?php echo htmlspecialchars(strip_tags($heading_title), ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" decoding="async">
             <?php } else { ?>
-              <div class="eg11-lead-product__placeholder">EV</div>
+              <div class="eg11-lead-product__placeholder"><?php echo $eg_is_corporate ? 'YAPI' : 'EV'; ?></div>
             <?php } ?>
             <div><small>Teklif alınan model</small><strong><?php echo $heading_title; ?></strong></div>
           </div>
