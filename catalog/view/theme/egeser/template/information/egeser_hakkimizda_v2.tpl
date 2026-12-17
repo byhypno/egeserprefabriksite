@@ -421,4 +421,29 @@ $ega_css_version = is_file($ega_css_path) ? filemtime($ega_css_path) : time();
   </div>
 </div>
 
+<?php if (!empty($egeser_schema_url)) { ?>
+<script type="application/ld+json"><?php
+$eg_about_base = rtrim(preg_replace('#/hakkimizda.*$#', '', $egeser_schema_url), '/');
+$eg_page_schema = array(
+  '@context' => 'https://schema.org',
+  '@type' => 'AboutPage',
+  'name' => !empty($egeser_schema_name) ? strip_tags($egeser_schema_name) : strip_tags($heading_title),
+  'url' => $egeser_schema_url,
+  'inLanguage' => 'tr-TR',
+  'isPartOf' => array('@id' => $eg_about_base . '/#website'),
+  'about' => array('@id' => $eg_about_base . '/#organization'),
+  'mainEntity' => array('@id' => $eg_about_base . '/#organization')
+);
+if (!empty($egeser_schema_description)) { $eg_page_schema['description'] = $egeser_schema_description; }
+echo json_encode($eg_page_schema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
+?></script>
+<script type="application/ld+json"><?php
+$eg_bc_items = array(); $eg_bc_pos = 1;
+foreach ($breadcrumbs as $eg_bc) {
+  $eg_bc_items[] = array('@type'=>'ListItem','position'=>$eg_bc_pos++,'name'=>trim(strip_tags($eg_bc['text'])),'item'=>html_entity_decode($eg_bc['href'], ENT_QUOTES, 'UTF-8'));
+}
+echo json_encode(array('@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$eg_bc_items), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
+?></script>
+<?php } ?>
+
 <?php echo $footer; ?>
