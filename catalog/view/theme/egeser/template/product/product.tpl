@@ -37,6 +37,15 @@ if ($eg_area === '' && preg_match('/([0-9]{2,4})\s*(?:m²|m2|m\&sup2;)/iu', html
 $eg_rooms = $eg_find_attr(array('oda plan','oda say','oda','plan'));
 if ($eg_rooms === '' && preg_match('/\b([1-9]\s*\+\s*[0-9])\b/u', strip_tags($heading_title), $eg_m)) { $eg_rooms = preg_replace('/\s+/', '', $eg_m[1]); }
 $eg_floor = $eg_find_attr(array('kat say','kat'));
+/* Özellik girilmemiş ürünlerde oda ve kat bilgisi ürün adından alınır, ör. "238 m² Prefabrik Yatakhane (İki Katlı, 12 Odalı)". */
+$eg_title_plain = html_entity_decode(strip_tags($heading_title), ENT_QUOTES, 'UTF-8');
+$eg_title_lc_kf = function_exists('mb_strtolower') ? mb_strtolower($eg_title_plain, 'UTF-8') : strtolower($eg_title_plain);
+if ($eg_rooms === '' && preg_match('/\b([0-9]{1,3})\s*odal[ıi]\b/iu', $eg_title_plain, $eg_m)) { $eg_rooms = $eg_m[1] . ' oda'; }
+if ($eg_floor === '') {
+    if (preg_match('/(?:i̇|i)ki katl[ıi]|2 katl[ıi]|çift katl[ıi]|dubleks/u', $eg_title_lc_kf)) { $eg_floor = 'İki kat'; }
+    elseif (preg_match('/tek katl[ıi]/u', $eg_title_lc_kf)) { $eg_floor = 'Tek kat'; }
+    elseif (strpos($eg_title_lc_kf, 'yatakhane') !== false && preg_match('/odal[ıi]\)/u', $eg_title_lc_kf)) { $eg_floor = 'Tek kat'; }
+}
 $eg_type = $eg_find_attr(array('yapı tipi','yapi tipi','ürün tipi','urun tipi'));
 if ($eg_type === '') { $eg_type = 'Prefabrik Yapı'; }
 
@@ -878,7 +887,7 @@ $eg_wa_href = $eg_wa_phone !== ''
           <?php if ($eg_rooms !== '') { ?>
           <div class="eg11-keyfact">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11h18M5 11V6h5v5M14 11V7h5v4M4 11v7M20 11v7"></path></svg>
-            <small>Plan</small><strong><?php echo htmlspecialchars($eg_rooms, ENT_QUOTES, 'UTF-8'); ?></strong>
+            <small><?php echo preg_match('/oda$/u', $eg_rooms) ? 'Oda' : 'Plan'; ?></small><strong><?php echo htmlspecialchars($eg_rooms, ENT_QUOTES, 'UTF-8'); ?></strong>
           </div>
           <?php } ?>
           <?php if ($eg_floor !== '') { ?>
