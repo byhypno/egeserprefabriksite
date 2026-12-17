@@ -767,3 +767,10 @@ body .container ul.breadcrumb > li + li::before {
 body .container ul.breadcrumb > li:first-child a {
     color: #777 !important;
 }
+/* Bilgi sayfası metin içi linkler (e-katalog model listesi vb.): temanın kırmızısı, üzerine gelince altı çizili. */
+.eg-authority-article__content a:not(.eg-btn){color:var(--eg-primary);font-weight:700;text-decoration:none;text-underline-offset:3px}
+.eg-authority-article__content a:not(.eg-btn):hover,.eg-authority-article__content a:not(.eg-btn):focus-visible{text-decoration:underline}
+.eg-authority-article__content .eg-ekatalog-list{margin:0 0 8px;padding-left:20px}
+.eg-authority-article__content .eg-ekatalog-list li{break-inside:avoid}
+.eg-authority-article__content .eg-ekatalog-list li::marker{color:var(--eg-primary)}
+.eg-authority-article__content .eg-ekatalog-list a{font-weight:600}
