@@ -102,10 +102,19 @@
 .eh12 .eh12-stats__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .eh12 .eh12-stats__item{padding:0 24px;text-align:center;border-right:1px solid rgba(255,255,255,.12)}
 .eh12 .eh12-stats__item:last-child{border-right:0}
-.eh12 a.eh12-stats__item--link{text-decoration:none;display:block;transition:opacity .15s}
-.eh12 a.eh12-stats__item--link:hover,.eh12 a.eh12-stats__item--link:focus-visible{opacity:.85}
-.eh12 a.eh12-stats__item--link:focus-visible{outline:2px solid var(--eh12-red);outline-offset:6px}
-.eh12 a.eh12-stats__item--link u{text-decoration-color:var(--eh12-red);text-underline-offset:3px;color:#fff}
+.eh12 .eh12-stats__item--rating{display:flex;align-items:center;justify-content:center;padding:0 0 0 24px}
+.eh12 a.eh12-rating{display:inline-flex;flex-direction:column;align-items:center;gap:8px;padding:16px 26px 14px;border-radius:16px;background:#fff;color:#181818;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .18s ease}
+.eh12 a.eh12-rating:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.eh12 a.eh12-rating:focus{outline:none}
+.eh12 a.eh12-rating:focus-visible{outline:3px solid var(--eg-orange,#f1a323);outline-offset:4px}
+.eh12 .eh12-rating__top{display:flex;align-items:center;gap:10px;line-height:1}
+.eh12 .eh12-rating__score{font-size:clamp(30px,3.2vw,42px);font-weight:900;letter-spacing:-.03em;color:#181818}
+.eh12 .eh12-rating__stars{position:relative;display:inline-block;font-size:20px;letter-spacing:2px;color:#e3e3e3;line-height:1}
+.eh12 .eh12-rating__stars span{position:absolute;left:0;top:0;width:94%;overflow:hidden;white-space:nowrap;color:#f1a323}
+.eh12 .eh12-rating__count{font-size:12.5px;font-weight:700;color:#555}
+.eh12 .eh12-rating__cta{display:inline-block;margin-top:2px;padding:7px 14px;border-radius:999px;background:var(--eh12-red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em}
+.eh12 a.eh12-rating:hover .eh12-rating__cta{background:#c8141b}
+@media(max-width:900px){.eh12 .eh12-stats__item--rating{padding:0 12px}.eh12 a.eh12-rating{padding:12px 16px;gap:6px}.eh12 .eh12-rating__stars{font-size:16px}}
 .eh12 .eh12-stats__num{display:block;color:#fff;font-size:clamp(32px,3.6vw,48px);font-weight:900;letter-spacing:-.03em;line-height:1}
 .eh12 .eh12-stats__num span{color:var(--eh12-red)}
 .eh12 .eh12-stats__label{display:block;margin-top:10px;color:rgba(255,255,255,.62);font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1.4}
@@ -1641,7 +1650,7 @@ unset($eh13_graph_item);
 
       <div class="eh12-hero__foot">
       <dl class="eh12-hero__proof">
-        <div><dt><span class="eh12-hero__stars" aria-hidden="true">★★★★★</span> 4,7</dt><dd>250 Google yorumu</dd></div>
+        <div><dt><span class="eh12-hero__stars" aria-hidden="true">★★★★★</span> 4,7</dt><dd>250+ Google yorumu</dd></div>
         <?php if (!empty($egeser_min_price)) { ?><div><dt><?php echo $egeser_min_price; ?> TL'den</dt><dd>KDV dahil başlangıç</dd></div><?php } ?>
         <div><dt>6 il</dt><dd>Ege'de kurulum</dd></div>
       </dl>
@@ -1694,7 +1703,7 @@ unset($eh13_graph_item);
     <div class="eh12-stats__item"><span class="eh12-stats__num" data-eh12-count="8" data-eh12-suffix="+">8+</span><span class="eh12-stats__label">Yıllık Tecrübe<br>(2018'den beri)</span></div>
     <div class="eh12-stats__item"><span class="eh12-stats__num" data-eh12-count="42" data-eh12-suffix=" M²">42 M²</span><span class="eh12-stats__label">Ortalama Günlük<br>Prefabrik Yapı Üretimi</span></div>
     <div class="eh12-stats__item"><span class="eh12-stats__num" data-eh12-count="4" data-eh12-suffix="+">4+</span><span class="eh12-stats__label">Aylık Prefabrik Ev<br>Kurulumu (min. 80 m²)</span></div>
-    <a class="eh12-stats__item eh12-stats__item--link" href="https://maps.app.goo.gl/pRaWvJaNsjTzE5xf9" target="_blank" rel="noopener" aria-label="Google yorumlarımızı görün: 4,7 puan, 250'den fazla yorum"><span class="eh12-stats__num">4,7<span> ★</span></span><span class="eh12-stats__label">250+ Google Yorumu<br><u>Yorumları gör</u></span></a>
+    <div class="eh12-stats__item eh12-stats__item--rating"><a class="eh12-rating" href="https://maps.app.goo.gl/pRaWvJaNsjTzE5xf9" target="_blank" rel="noopener" aria-label="Google yorumlarımızı görün: 5 üzerinden 4,7 puan, 250'den fazla yorum"><span class="eh12-rating__top"><span class="eh12-rating__score">4,7</span><span class="eh12-rating__stars" aria-hidden="true">★★★★★<span>★★★★★</span></span></span><span class="eh12-rating__count">250+ Google yorumu</span><span class="eh12-rating__cta">Yorumları gör</span></a></div>
   </div>
 </section>
 <script>
