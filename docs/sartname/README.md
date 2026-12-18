@@ -19,6 +19,6 @@ Prefabrik ev modelleri için standart teknik şartname ve sözleşme eki.
 
 ## Notlar
 
-- Şartnamedeki bazı değerler bilinçli olarak boş bırakıldı (Betopan yangın sınıfı ve λ, EPS yangın sınıfı, pis su borusu, beton kalınlığı, şap dozu). Gerçek değerler netleşince `spec.py` ve Word dosyası birlikte güncellenmeli.
+- Henüz netleşmeyen değerler (Betopan yangın sınıfı ve λ, EPS yangın sınıfı, pis su borusu, beton kalınlığı, şap dozu) Word dosyasında boş bırakıldı, tanıtım PDF'inde hiç gösterilmiyor. Değerler netleşince `spec.py` ve Word dosyası birlikte güncellenmeli.
 - Kurumsal yapılarda (ofis, yatakhane, yemekhane) teknik kapsam projeye göre belirlenir; bu şartname prefabrik evler içindir.
 - Bu dosyalar siteye yüklenmez; canlı sitede bir değişiklik yapmaz.
