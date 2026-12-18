@@ -1,0 +1,242 @@
+PREFABRİK KONUT ŞARTNAMESİ – DÜZELTİLMİŞ METİN
+Egeser Prefabrik · Taslak · 16.12.2026
+=====================================================================
+Köşeli parantez [ ] içindeki yerler tedarikçi belgesinden ya da sizden
+gelecek bilgiyle doldurulmalıdır. Diğer metin doğrudan kullanılabilir.
+=====================================================================
+
+
+KAPAK – PRES PANEL DETAYI (etiketler)
+---------------------------------------------------------------------
+8 mm BETOPAN
+82 mm EPS (10–12 kg/m³)
+8 mm BETOPAN
+İç ve dış duvarlar standart olarak 10 cm (98 mm) pres panelden üretilir.
+
+(Diğer kapak etiketleri değişmeden kalabilir. "HAFİF ÇELİK ALÇIPAN
+OMEGASI" etiketi doğru.)
+
+
+SAYFA 1 – TEKNİK VERİLER
+---------------------------------------------------------------------
+DEPREM ŞARTLARI
+Taşıyıcı sistem, Türkiye Bina Deprem Yönetmeliği (TBDY 2018) esas
+alınarak, yapının kurulacağı parselin deprem parametrelerine göre
+hesaplanır.
+
+İKLİM ŞARTLARI
+Isı yalıtımı TS 825 esas alınarak değerlendirilir. Yapının kurulacağı
+ilin iklim bölgesine göre ilave yalıtım seçenekleri teklif aşamasında
+sunulur.
+
+KAR YÜKÜ DEĞERİ
+50 kg/m² (0,50 kN/m²). Yapının kurulacağı yerin kar bölgesi ve rakımına
+göre TS 498 esas alınarak yeniden değerlendirilir.
+
+RÜZGÂR HIZ DEĞERİ
+102 km/saat (0,50 kN/m²)
+
+DIŞ DUVAR ISI YALITIMI
+8 mm Betopan + 82 mm EPS (10–12 kg/m³) + 8 mm Betopan
+Hesaplanan ısıl geçirgenlik: U ≈ 0,43 W/m²K
+(EPS ısıl iletkenliği λ 0,040 W/mK kabulüyle; çelik karkastaki ısı
+köprüleri dahil değildir.)
+
+ÇATI / TAVAN ISI YALITIMI
+Çatıda 8 cm cam yünü şilte + tavanda 8 cm taş yünü
+Hesaplanan ısıl geçirgenlik: U ≈ 0,24 W/m²K
+
+HAFİF ÇELİK MALZEME
+Erdemir 1311 (S235 / eski adıyla St37) çinko kaplı, galvanizli yapı
+çeliği kullanılmaktadır.
+
+BETOPAN (ÇİMENTOLU YONGA LEVHA)
+Yoğunluk: 1300 kg/m³. Yangın sınıfı: [tedarikçi belgesindeki sınıf,
+ör. A2-s1,d0]. Isıl iletkenlik: [tedarikçi föyündeki değer] W/mK.
+
+POLİSTİREN (EPS)
+10–12 kg/m³ yoğunlukta EPS ısı yalıtım levhası. Yangın tepki sınıfı
+TS EN 13501-1'e göre [tedarikçi belgesindeki sınıf].
+
+ŞASE YÜK KAPASİTESİ
+200 kg/m² (iki katlı binalar için TS 498'e göre hesaplanır).
+
+
+DIŞ VE İÇ PANELLER
+---------------------------------------------------------------------
+Duvarlar 98 × 1250 × 2500 mm ölçülerinde, iki yüzü 8 mm çimentolu yonga
+levha (Betopan) olan pres panelden imal edilir. Isı yalıtımı için iki
+Betopan levha arasında 82 mm, 10–12 kg/m³ yoğunlukta EPS kullanılır.
+
+
+PANEL BİRLEŞİMLERİ
+---------------------------------------------------------------------
+Paneller, rollformda galvanizli çelikten şekillendirilmiş özel kesitli
+U ve H profillerle, vidalı kenet sistemiyle birleştirilir.
+
+
+ARA KAT DETAYI
+---------------------------------------------------------------------
+Tek katlı binalarda ara kat bulunmaz. İki veya daha çok katlı binalarda
+ara kat detayı mesnet açıklığına göre belirlenir; hesaplar 200 kg/m²
+yük üzerinden SAP2000 programıyla yapılır.
+
+
+TAŞIYICI AKSAM
+---------------------------------------------------------------------
+Çatı makasları, kirişler ve kolonlar galvanizli çelik profilden imal
+edilir. Bina boyunca her 125 cm'de bir özel şekillendirilmiş profil
+makas konur; makasların üst yüzeyine yine profilden aşıklar monte
+edilir. Birleşimlerde vidalı ve kaynaklı yöntemler kullanılır.
+
+(Not: "yapı defalarca sökülüp takılabilir" cümlesi çıkarıldı. Kaynaklı
+birleşimlerle çelişiyor ve ruhsat konusunda yanlış beklenti yaratıyor.)
+
+
+ÇATI
+---------------------------------------------------------------------
+%15 eğimli beşik çatı sistemi kullanılır. Çatı kaplaması olarak profil
+aşıklar üzerine standart olarak trapez sac uygulanır. Opsiyonel olarak
+çatı paneli, metal kiremit, Onduline, sandviç panel veya shingle
+kaplama kullanılabilir. Çatı yalıtımı 8 cm kalınlığında cam yünü
+şilteyle yapılır.
+
+
+TAVAN KAPLAMASI
+---------------------------------------------------------------------
+Tavan kaplaması olarak 12 mm alçıpan levha kullanılır. Tavan yalıtımı
+için alçıpanın üzerine 80 mm kalınlığında taş yünü serilir. Tavan
+birleşimi, çatı makaslarının altına kaynatılan galvanizli sacdan
+bükülerek yapılır; sac kenarları radyüslü büküldüğü için paslanmaya
+karşı korunur. Tavan omegalarına estetik görünüm için PVC kapak konur.
+Alçıpan birleşim elemanları elektrostatik boyalı alüminyumdan imal
+edilir. Islak mekânların tavanlarına Betopan levha veya yeşil alçıpan
+uygulanır.
+
+
+SAYFA 2 – KAPILAR
+---------------------------------------------------------------------
+DIŞ KAPI: Projeye uygun çelik kapı kullanılır.
+İÇ KAPI: 80 × 200 cm ölçülerinde Amerikan kapı kullanılır.
+
+
+PENCERELER
+---------------------------------------------------------------------
+DOĞRAMA: Projede belirtilen pencere ölçüleri ve adetleri esas alınır.
+Beyaz PVC doğrama kullanılır.
+CAM: Camların tamamı 4+12+4 mm ısıcamdır; vasistaslar buzlu tek cam
+olarak imal edilir.
+
+
+BOYA
+---------------------------------------------------------------------
+DIŞ CEPHE: Dış metal yüzeyler çift kat astar ve çift kat sentetik yağlı
+boyayla boyanır. Dış Betopan yüzeyler akrilik dış cephe boyasıyla
+boyanır. Dış duvar birleşim detaylarına mastik çekilir.
+İÇ CEPHE: İç Betopan yüzeyler ve tavan alçıpanları plastik boyayla
+boyanır.
+DİĞER: Çatı makas ve aşıklarına antipas uygulanır.
+
+
+ELEKTRİK TESİSATI
+---------------------------------------------------------------------
+KABLOLAR: Elektrik tesisatı TSE belgeli kablolarla sıva altı olarak
+döşenir.
+SİGORTALAR: TSE belgeli ürünler kullanılır.
+PRİZ VE ANAHTAR: TSE belgeli ürünler kullanılır.
+AYDINLATMA: Kuru mekânlarda askı duy ve tasarruflu ampul, ıslak
+mekânlarda nem korumalı glob armatür kullanılır.
+Tesisat, Elektrik İç Tesisleri Yönetmeliği'ne uygun yapılır. Priz
+linyelerinde 3×2,5 NYM, ışık linyeleri ve sortilerinde 2×1,5 NYM kablo
+kullanılır.
+DIŞ BAĞLANTILAR: Elektrik ve su abonelikleri, sayaçlar ve bina dışı
+bağlantılar alıcı tarafından yaptırılır.
+
+
+SU TESİSATI
+---------------------------------------------------------------------
+TEMİZ SU: Projeye uygun olarak 20'lik PPRC boru ve bağlantı parçalarıyla
+(dirsek, kör tapa, ekleme parçası vb.) kaynak makinesiyle yapılır.
+Zeminden geçen borular zemin betonunun üzerinden, duvardan geçen borular
+duvar içinden döşenir.
+PİS SU: Banyo, WC ve mutfak atık suları [çap ve malzeme, ör. PVC atık su
+borusu] ile bina dışındaki bağlantı noktasına kadar taşınır. Bina dışı
+kanalizasyon ve fosseptik bağlantısı alıcıya aittir.
+
+
+VİTRİFİYE
+---------------------------------------------------------------------
+Standart olarak klozet, duşakabin ve hilton (lavabo) dolabı uygulanır.
+Ürün özellikleri projede belirtilir.
+
+
+SAYFA 3 – ZEMİN, ŞAP VE KAPLAMALAR
+---------------------------------------------------------------------
+ZEMİN / TEMEL
+Yapının oturacağı zemin, arsanın durumuna göre aşağıdaki seçeneklerden
+biriyle hazırlanır. Seçilen çözüm teklifte belirtilir.
+1) Subasmanlı beton platform: Yaklaşık 50 cm yükseltilmiş, çevre
+   duvarlı ve üstü betonla kapatılmış platform.
+2) Profil karkastan yükseltilmiş platform.
+3) Zemin betonu: Alan kalıp için düzeltilir, bina ölçülerinden
+   10–15 cm taşacak şekilde kalıp çakılır. Kalıp içine dolgu malzemesi
+   yayılır, üzerine çelik hasır serilir ve C25–C30 beton dökülür.
+   Beton kalınlığı: [__ cm].
+Su yalıtım membranı ve beton yan yüzey kaplamaları fiyata dahil
+değildir.
+
+ŞAP BETONU
+Mevcut beton üzerine, kot ölçülerine göre 3–6 cm kalınlığında, en az
+[200] dozlu kum-çimento şap uygulanır.
+
+ZEMİN KAPLAMASI
+Kuru mekânlarda standart olarak parke uygulanır. Müşteri isterse kuru
+mekânlarda da seramik uygulanabilir; bu durumda fark ücreti alınır.
+Banyo ve WC zeminlerinde 30×30 veya 30×60 cm seramik kullanılır.
+Seramik seçimi müşteri tarafından yapılır.
+
+DUVAR FAYANSI
+Islak mekânlarda (banyo ve WC) duvarlara fayans uygulanır. Derzler
+silikonla doldurulur.
+
+MUTFAK DOLABI
+Standart olarak 2,50 m mutfak dolabı, plandaki ölçülere göre uygulanır.
+Gövde MDF, kapaklar akrilik kaplı mat veya parlaktır. Tezgâh tek parça
+dökme mermerittir. Müşteri isteğine göre ölçüler fark ücreti ile
+değiştirilebilir.
+
+
+SAYFA 4 – SORUMLULUKLAR VE GARANTİ ŞARTLARI
+---------------------------------------------------------------------
+FİRMAYA AİT SORUMLULUKLAR
+İzmir ve Manisa'da yapılacak işlerde malzeme nakliyesi, montaj,
+personel, yol ve konaklama giderleri ile inşaat sırasında kullanılacak
+vinç, iskele ve manlift kurulum ve kira bedelleri teklif fiyatına
+dahildir. Diğer illerde nakliye, ekip konaklaması ve benzeri ek giderler
+teklifte ayrıca belirtilir.
+
+MÜŞTERİYE AİT SORUMLULUKLAR
+Firmanın taahhüdü dışında kalan, müşteri tarafından yaptırılan işlerden
+doğacak hata, gecikme ve iş kazaları müşteriye aittir. İnşaat alanının
+temizliği müşteriye aittir.
+
+İŞİN SÜRESİ, GARANTİ ŞARTLARI, FESİH ŞARTLARI, ŞARTNAMEYE DAİR AÇIKLAMA
+(İçerik değiştirilmedi; yalnızca yazım düzeltmeleri: "tesbit" → "tespit",
+"aliminyum" → "alüminyum". Bu maddeleri yayımlamadan önce avukata
+kontrol ettirin.)
+
+=====================================================================
+İÇ NOTLAR (şartnameye konmayacak)
+1) Dış duvar U ≈ 0,43 W/m²K. TS 825:2024'te 1. bölge sınırını (0,45)
+   karşılıyor; 2. ve 3. bölge (0,40) ile 4. bölge (0,35) sınırını
+   karşılamıyor. Hesaplanan bina enerji ihtiyacı yine de sınırın altında
+   kalabilir; bunu ruhsat aşamasındaki ısı yalıtım projesi belirler.
+2) Çatı U ≈ 0,24, çatıdaki cam yünü ve tavandaki taş yünü birlikte
+   hesaba katıldığında geçerli. Çatı arası havalandırmalıysa standart
+   yalnızca tavan katmanını sayar; o zaman değer yaklaşık 0,40–0,45 olur.
+3) Standart 4+12+4 ısıcamlı PVC pencerenin U değeri genelde 1,8 W/m²K
+   sınırının üzerindedir. Low-E kaplamalı ısıcam bu sınıra yaklaşır;
+   tedarikçinizden U değerini isteyin.
+4) Eski metindeki kcal/m²h°C değerleri (0,60 / 0,50) ve W/m²K
+   karşılıkları hem yanlış dönüştürülmüştü hem de ürünü olduğundan kötü
+   gösteriyordu; kaldırıldı.
