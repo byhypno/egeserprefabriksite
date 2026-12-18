@@ -1446,7 +1446,7 @@ $eh13_url_projeler = !empty($egeser_url_referanslar) ? $egeser_url_referanslar :
 
 $eh17_email = 'web@egeserprefabrik.com.tr';
 $eh17_email_href = 'mailto:' . $eh17_email;
-$eh17_maps_href = 'https://www.google.com/maps?q=38.44988554328141,27.497831062110418';
+$eh17_maps_href = 'https://maps.app.goo.gl/pRaWvJaNsjTzE5xf9';
 
 /* Model kart görselleri: açıklayıcı adlı dosya sunucuda varsa o, yoksa eski placeholder dosyası kullanılır. */
 $eh16_pick = function ($new, $old) { return (defined('DIR_IMAGE') && is_file(DIR_IMAGE . $new)) ? 'image/' . $new : 'image/' . $old; };
@@ -1694,7 +1694,7 @@ unset($eh13_graph_item);
     <div class="eh12-stats__item"><span class="eh12-stats__num" data-eh12-count="8" data-eh12-suffix="+">8+</span><span class="eh12-stats__label">Yıllık Tecrübe<br>(2018'den beri)</span></div>
     <div class="eh12-stats__item"><span class="eh12-stats__num" data-eh12-count="42" data-eh12-suffix=" M²">42 M²</span><span class="eh12-stats__label">Ortalama Günlük<br>Prefabrik Yapı Üretimi</span></div>
     <div class="eh12-stats__item"><span class="eh12-stats__num" data-eh12-count="4" data-eh12-suffix="+">4+</span><span class="eh12-stats__label">Aylık Prefabrik Ev<br>Kurulumu (min. 80 m²)</span></div>
-    <a class="eh12-stats__item eh12-stats__item--link" href="https://www.google.com/maps/search/?api=1&amp;query=Egeser+Konteyner+Prefabrik+San.+Tic.+Ltd.+%C5%9Eti" target="_blank" rel="noopener" aria-label="Google yorumlarımızı görün: 4,7 puan, 250'den fazla yorum"><span class="eh12-stats__num">4,7<span> ★</span></span><span class="eh12-stats__label">250+ Google Yorumu<br><u>Yorumları gör</u></span></a>
+    <a class="eh12-stats__item eh12-stats__item--link" href="https://maps.app.goo.gl/pRaWvJaNsjTzE5xf9" target="_blank" rel="noopener" aria-label="Google yorumlarımızı görün: 4,7 puan, 250'den fazla yorum"><span class="eh12-stats__num">4,7<span> ★</span></span><span class="eh12-stats__label">250+ Google Yorumu<br><u>Yorumları gör</u></span></a>
   </div>
 </section>
 <script>
@@ -2311,7 +2311,7 @@ echo json_encode($eh_faq_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
           <article>
             <small>SHOWROOM / SATIŞ OFİSİ</small>
             <strong>Çambel, Ankara Asfaltı Cd. Irmak Depoları Yanı, 35730 Kemalpaşa / İzmir</strong>
-            <span>Ziyaret ve proje görüşmeleri · <a class="eh17-maplink" href="https://www.google.com/maps?q=38.44988554328141,27.497831062110418" target="_blank" rel="noopener">Konumu aç →</a></span>
+            <span>Ziyaret ve proje görüşmeleri · <a class="eh17-maplink" href="https://maps.app.goo.gl/pRaWvJaNsjTzE5xf9" target="_blank" rel="noopener">Konumu aç →</a></span>
           </article>
           <article>
             <small>FABRİKA / ÜRETİM</small>

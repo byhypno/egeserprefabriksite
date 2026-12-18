@@ -126,7 +126,7 @@
             <article>
               <small>SHOWROOM / SATIŞ OFİSİ</small>
               <strong>Çambel, Ankara Asfaltı Cd. Irmak Depoları Yanı, 35730 Kemalpaşa / İzmir</strong>
-              <span>Ziyaret ve proje görüşmeleri · <a class="egc-maplink" href="https://www.google.com/maps?q=38.44988554328141,27.497831062110418" target="_blank" rel="noopener">Konumu aç →</a></span>
+              <span>Ziyaret ve proje görüşmeleri · <a class="egc-maplink" href="https://maps.app.goo.gl/pRaWvJaNsjTzE5xf9" target="_blank" rel="noopener">Konumu aç →</a></span>
             </article>
             <article>
               <small>FABRİKA / ÜRETİM</small>
@@ -155,7 +155,7 @@
           <div class="egc-location__actions">
             <a class="egc-btn egc-btn--primary" href="/iletisim#iletisim-formu">Teklif Al</a>
             <a class="egc-btn egc-btn--ghost" href="tel:05318866090">Telefonla Ara</a>
-            <a class="egc-btn egc-btn--ghost" href="https://www.google.com/maps?q=38.44988554328141,27.497831062110418" target="_blank" rel="noopener" data-eg-track="map_click" data-placement="contact">Haritada Aç</a>
+            <a class="egc-btn egc-btn--ghost" href="https://maps.app.goo.gl/pRaWvJaNsjTzE5xf9" target="_blank" rel="noopener" data-eg-track="map_click" data-placement="contact">Haritada Aç</a>
           </div>
         </div>
 
