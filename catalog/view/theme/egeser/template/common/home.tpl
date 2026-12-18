@@ -1606,9 +1606,11 @@ $eh13_schema = array(
                 'longitude' => 27.5019375
             ),
             'hasMap' => 'https://www.google.com/maps/search/?api=1&query=38.4495625%2C27.5019375',
+            'telephone' => '+90 530 955 50 90',
             'address' => array(
                 '@type' => 'PostalAddress',
-                'streetAddress' => 'Çambel Mahallesi Ankara Caddesi 1558. Sokak No: 28 Daire: 1',
+                'streetAddress' => 'Çambel, Ankara Caddesi, 1558. Sokak No: 28',
+                'postalCode' => '35730',
                 'addressLocality' => 'Kemalpaşa',
                 'addressRegion' => 'İzmir',
                 'addressCountry' => 'TR'
@@ -2313,8 +2315,8 @@ echo json_encode($eh_faq_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
           </article>
           <article>
             <small>FABRİKA / ÜRETİM</small>
-            <strong>Çambel Mah. Ankara Cad. 1558. Sok. No: 28 D: 1, Kemalpaşa / İzmir</strong>
-            <span>Üretim tesisi · <a class="eh17-maplink" href="https://www.google.com/maps/search/?api=1&amp;query=38.4495625%2C27.5019375" target="_blank" rel="noopener">Konumu aç →</a></span>
+            <strong>Çambel, Ankara Caddesi, 1558. Sokak No: 28, 35730 Kemalpaşa / İzmir</strong>
+            <span>Üretim tesisi · <a class="eh17-maplink" href="tel:+905309555090">0530 955 50 90</a> · <a class="eh17-maplink" href="https://www.google.com/maps/search/?api=1&amp;query=38.4495625%2C27.5019375" target="_blank" rel="noopener">Konumu aç →</a></span>
           </article>
           <article>
             <small>TELEFON / WHATSAPP</small>

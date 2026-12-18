@@ -130,8 +130,8 @@
             </article>
             <article>
               <small>FABRİKA / ÜRETİM</small>
-              <strong>Çambel Mah. Ankara Cad. 1558. Sok. No: 28 D: 1, Kemalpaşa / İzmir</strong>
-              <span>Üretim tesisi · <a class="egc-maplink" href="https://www.google.com/maps/search/?api=1&amp;query=38.4495625%2C27.5019375" target="_blank" rel="noopener">Konumu aç →</a></span>
+              <strong>Çambel, Ankara Caddesi, 1558. Sokak No: 28, 35730 Kemalpaşa / İzmir</strong>
+              <span>Üretim tesisi · <a class="egc-maplink" href="tel:+905309555090">0530 955 50 90</a> · <a class="egc-maplink" href="https://www.google.com/maps/search/?api=1&amp;query=38.4495625%2C27.5019375" target="_blank" rel="noopener">Konumu aç →</a></span>
             </article>
             <article>
               <small>TELEFON / WHATSAPP</small>
